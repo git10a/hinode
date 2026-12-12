@@ -1,135 +1,48 @@
 'use client';
 
-import { useState, useEffect } from 'react';
-import Link from '@/components/SiteLink';
-import Image from 'next/image';
+import { useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { SOCIAL_LINKS } from '@/lib/site';
+import Link from './SiteLink';
+import { Brand, Socials } from './Marks';
 
-const PRIMARY_NAV_LINKS = [
-    { href: '/about/', label: 'HINODEとは' },
-    { href: '/first-run/', label: '初めての人へ' },
-    { href: '/schedule/', label: 'グループラン日程' },
-    { href: '/start/', label: '自分の街で始める' },
-    { href: '/blog/', label: 'BLOG', priority: 'low' },
+const links = [
+    ['/schedule', '開催日程'],
+    ['/first-run', '初めての方へ'],
+    ['/about', 'HINODEとは'],
 ];
 
-const MENU_LINKS = [
-    ...PRIMARY_NAV_LINKS,
-    ...SOCIAL_LINKS.map((link) => ({ ...link, external: true })),
-];
-
-function normalizePath(path) {
-    const normalized = path.replace(/\/$/, '');
-    return normalized || '/';
-}
-
-function isActiveLink(link, currentPath) {
-    if (link.external) return false;
-    const targetPath = normalizePath(link.href);
-    return currentPath === targetPath || (targetPath !== '/' && currentPath.startsWith(`${targetPath}/`));
-}
-
-// デスクトップのナビとモバイルメニューで共通のリンク一覧
-function NavItems({ currentPath, onNavigate }) {
-    return MENU_LINKS.map((link) => {
-        const className = [
-            isActiveLink(link, currentPath) ? 'active' : '',
-            link.external ? 'external' : '',
-        ].filter(Boolean).join(' ');
-
-        return (
-            <li key={link.href} className={link.priority === 'low' ? 'low-priority' : ''}>
-                {link.external ? (
-                    <a href={link.href} target="_blank" rel="noopener noreferrer" onClick={onNavigate} className={className}>
-                        {link.label}
-                    </a>
-                ) : (
-                    <Link href={link.href} onClick={onNavigate} className={className}>{link.label}</Link>
-                )}
-            </li>
-        );
-    });
-}
-
-export default function Header() {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const [isScrolled, setIsScrolled] = useState(false);
-    const pathname = usePathname();
-    const isHome = pathname === '/';
-    const currentPath = normalizePath(pathname || '/');
-
-    useEffect(() => {
-        let ticking = false;
-        const handleScroll = () => {
-            if (ticking) return;
-            ticking = true;
-            window.requestAnimationFrame(() => {
-                setIsScrolled(window.scrollY > 50);
-                ticking = false;
-            });
-        };
-
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    // メニューを開いている間は背面のスクロールを止める
-    const setMenuOpen = (open) => {
-        setIsMenuOpen(open);
-        document.body.style.overflow = open ? 'hidden' : '';
-    };
-
-    useEffect(() => {
-        return () => {
-            document.body.style.overflow = '';
-        };
-    }, []);
-
-    // Header Style Logic
-    // Home: Fixed (Sticky), Glass effect
-    // Blog: Absolute (Scrolls away), Transparent or White
-    const headerClass = isHome
-        ? (isScrolled ? 'scrolled' : '')
-        : 'blog-header';
-
+function Navigation({ path }) {
+    const [open, setOpen] = useState(false);
+    const toggle = useRef(null);
+    const close = () => setOpen(false);
+    const light = path === '/';
     return (
-        <header className={headerClass}>
-            <div className="container">
-                <nav>
-                    <Link href="/" className="logo">
-                        <Image
-                            src="/assets/logo-black.png"
-                            alt="HINODE"
-                            width={100}
-                            height={40}
-                            className="logo-img"
-                            priority
-                        />
-                    </Link>
-                    <ul className="nav-links">
-                        <NavItems currentPath={currentPath} />
-                    </ul>
-
-                    <button
-                        className={`hamburger ${isMenuOpen ? 'active' : ''}`}
-                        aria-label={isMenuOpen ? 'メニューを閉じる' : 'メニューを開く'}
-                        aria-expanded={isMenuOpen}
-                        aria-controls="site-mobile-menu"
-                        onClick={() => setMenuOpen(!isMenuOpen)}
-                    >
-                        <span className="bar"></span>
-                        <span className="bar"></span>
-                        <span className="bar"></span>
-                    </button>
-
-                    <div id="site-mobile-menu" className={`mobile-menu ${isMenuOpen ? 'active' : ''}`}>
-                        <ul className="mobile-nav-links">
-                            <NavItems currentPath={currentPath} onNavigate={() => setMenuOpen(false)} />
-                        </ul>
-                    </div>
+        <header className={`hn-header${light ? ' hn-light' : ''}`}
+            onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) close(); }}
+            onKeyDown={(event) => {
+                if (event.key === 'Escape' && open) {
+                    close();
+                    toggle.current.focus();
+                }
+            }}>
+            <div className="hn-bar">
+                <Brand light={light} onClick={close} />
+                <button type="button" className="hn-toggle" ref={toggle}
+                    aria-expanded={open} aria-controls="hn-nav" aria-label={open ? 'メニューを閉じる' : 'メニューを開く'}
+                    onClick={() => setOpen(!open)}><span /><span /></button>
+                <nav id="hn-nav" aria-label="メイン" data-open={open}>
+                    {links.map(([href, title]) => (
+                        <Link key={href} href={href} onClick={close}
+                            aria-current={path === href ? 'page' : undefined}>{title}</Link>
+                    ))}
+                    <Socials />
                 </nav>
             </div>
         </header>
     );
+}
+
+export default function Header() {
+    const path = usePathname();
+    return <Navigation key={path} path={path} />;
 }

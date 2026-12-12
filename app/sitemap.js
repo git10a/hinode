@@ -10,20 +10,20 @@ import { SITE_URL } from '@/lib/site';
 export const revalidate = 3600;
 
 const STATIC_PATHS = [
-    { path: '/', lastModified: '2026-07-13' },
-    { path: '/about', lastModified: '2026-07-13' },
-    { path: '/blog', lastModified: '2026-07-13' },
+    { path: '/', lastModified: '2026-12-12' },
+    { path: '/about', lastModified: '2026-12-12' },
+    { path: '/blog', lastModified: '2026-12-12' },
     { path: '/courses' },
     { path: '/faq' },
-    { path: '/for-organizers', lastModified: '2026-07-23' },
-    { path: '/first-run', lastModified: '2026-07-13' },
-    { path: '/press', lastModified: '2026-07-13' },
+    { path: '/for-organizers', lastModified: '2026-12-12' },
+    { path: '/first-run', lastModified: '2026-12-12' },
+    { path: '/press', lastModified: '2026-12-12' },
     { path: '/privacy' },
     { path: '/rules' },
-    { path: '/schedule', lastModified: '2026-08-14' },
-    { path: '/contact', lastModified: '2026-07-19' },
-    { path: '/cities', lastModified: '2026-08-14' },
-    { path: '/start', lastModified: '2026-08-14' },
+    { path: '/schedule', lastModified: '2026-12-12' },
+    { path: '/contact', lastModified: '2026-12-12' },
+    { path: '/cities', lastModified: '2026-12-12' },
+    { path: '/start', lastModified: '2026-12-12' },
 ];
 
 function entry(path, lastModified) {
@@ -38,8 +38,8 @@ export default async function sitemap() {
 
     return [
         ...STATIC_PATHS.map(({ path, lastModified }) => entry(path, lastModified)),
-        ...CITIES.map((city) => entry(`/cities/${city.slug}`, '2026-08-14')),
-        ...REGULAR_RUNS.map((run) => entry(`/locations/${run.id}`, '2026-08-14')),
+        ...CITIES.map((city) => entry(`/cities/${city.slug}`, '2026-12-12')),
+        ...REGULAR_RUNS.map((run) => entry(`/locations/${run.id}`, '2026-12-12')),
         ...COURSE_GUIDES.map((course) => entry(`/courses/${course.slug}`)),
         ...BLOG_TOPICS.map((topic) => entry(`/blog/topics/${topic.slug}`, '2026-07-13')),
         ...posts

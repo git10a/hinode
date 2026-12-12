@@ -5,7 +5,7 @@
 .eyebrow { grid-column: 1 / -1; font-family: var(--font-en); font-size: 11px; letter-spacing: .16em; color: var(--hn-sun); margin: 0 0 15px; }
 .pageTitle { font-size: clamp(38px, 4.8vw, 65px); font-weight: 400; line-height: 1.5; letter-spacing: .05em; margin: 0; }
 .subtitle { font-size: 15px; line-height: 2.1; color: var(--hn-muted); margin: 0 0 10px; max-width: 360px; }
-.featured { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: center; border-top: 1px solid var(--hn-line); border-bottom: 1px solid var(--hn-line); padding: 32px 0; color: inherit; }
+.featured { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: center; color: inherit; }
 .featuredThumb { position: relative; width: 100%; aspect-ratio: 1.65; background: var(--hn-surface); overflow: hidden; }
 .featuredImage { object-fit: contain; }
 .featuredBody { min-width: 0; }
@@ -15,7 +15,7 @@
 .featuredDate { font-family: var(--font-en); color: var(--hn-muted); font-size: 11px; letter-spacing: .1em; }
 .featured:hover .featuredTitle, .card:hover .title { color: var(--hn-sun); }
 .browseSection { max-width: 1180px; margin: auto; padding: 0 32px; }
-.browseInner { border-bottom: 1px solid var(--hn-line); padding-bottom: 25px; }
+.browseInner { padding-bottom: 0; }
 .browseHeader { margin-bottom: 18px; }
 .browseTitle { font-size: 17px; font-weight: 400; padding: 0; border: 0; margin: 0; }
 .searchForm { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; max-width: 650px; margin-bottom: 25px; }
@@ -33,7 +33,7 @@
 .listSection { max-width: 1180px; margin: auto; padding: 55px 32px 100px; scroll-margin-top: 120px; }
 .empty { font-size: 16px; padding: 50px 0; color: var(--hn-muted); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px 32px; }
-.card { display: flex; flex-direction: column; min-width: 0; border-bottom: 1px solid var(--hn-line); padding-bottom: 26px; color: inherit; }
+.card { display: flex; flex-direction: column; min-width: 0; color: inherit; }
 .thumbnailWrapper { position: relative; width: 100%; aspect-ratio: 1.6; overflow: hidden; background: var(--hn-surface); margin-bottom: 23px; }
 .thumbnail { object-fit: contain; }
 .content { min-width: 0; }

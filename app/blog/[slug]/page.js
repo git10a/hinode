@@ -83,7 +83,7 @@ export default async function BlogPost({ params }) {
     const [post, allPosts, upcomingEvents] = await Promise.all([
         getBlogPostById(slug),
         getAllBlogPosts(),
-        getUpcomingGroupEvents(),
+        getUpcomingGroupEvents({ withParticipants: false }),
     ]);
 
     if (!post || !post.publishedAt) {

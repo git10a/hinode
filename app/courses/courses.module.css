@@ -245,14 +245,9 @@
 .statsTable td {
     text-align: left;
     padding: 0.9rem 0.5rem;
-    border-bottom: 1px solid var(--hn-line);
     line-height: 1.8;
 }
 
-.statsTable tr:last-child th,
-.statsTable tr:last-child td {
-    border-bottom: none;
-}
 
 .statsTable th {
     width: 7.5em;
@@ -354,7 +349,6 @@
 }
 
 .faqItem {
-    border-bottom: 1px solid var(--color-border);
     padding: 1.4rem 0;
 }
 
@@ -404,6 +398,12 @@
     margin-bottom: 1.5rem;
 }
 
+.link {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 @media (max-width: 900px) {
     .courseGrid,
     .relatedGrid {
@@ -441,15 +441,15 @@
 .hero > :global(.container) { width: min(1180px, 100%); padding: 0 32px; }
 .eyebrow { color: var(--hn-sun); font-size: 11px; letter-spacing: .16em; }
 .title { font-size: clamp(32px, 4vw, 52px); font-weight: 400; line-height: 1.6; }
-.title::after, .sectionTitle::after { display: none; }
+.title::after, .sectionTitle::after, .groupTitle::after { display: none; }
 .introText { margin: 20px 0 0; }
 .section { background: transparent; padding: 48px 0 64px; }
 .sectionAlt { background: var(--hn-surface); }
-.sectionTitle { font-weight: 400; font-size: 28px; }
+.sectionTitle, .groupTitle { font-weight: 400; font-size: 28px; }
 .faqQuestion::before { background: none; color: var(--hn-sun); }
 .narrowContainer { max-width: 900px; }
 .contentContainer { max-width: 1180px; }
-.courseCard { background: transparent; border: 0; border-top: 1px solid var(--hn-line); border-bottom: 1px solid var(--hn-line); padding: 28px 0; }
+.courseCard { background: transparent; border: 0; padding: 16px 0; }
 .courseCard:hover { transform: none; background: var(--hn-surface); }
 .courseCardTitle { font-weight: 500; }
 .statsCard { background: transparent; border: 0; }
@@ -458,6 +458,6 @@
 .ctaText { color: var(--hn-paper); font-weight: 400; }
 .ctaSection .primaryButton { background: var(--hn-paper); color: var(--hn-ink); }
 .ctaSection .secondaryButton { color: var(--hn-paper); border-color: #aab5a5; }
-@media(max-width:640px) { .hero { padding: 125px 0 40px; } .hero > :global(.container) { padding: 0 24px; } .title { font-size: 30px; } .narrowContainer, .contentContainer { padding: 0 24px; } .sectionTitle { font-size: 24px; } .ctaSection { margin: 0 12px 12px; padding: 38px 24px; } }
+@media(max-width:640px) { .hero { padding: 125px 0 40px; } .hero > :global(.container) { padding: 0 24px; } .title { font-size: 30px; } .narrowContainer, .contentContainer { padding: 0 24px; } .sectionTitle, .groupTitle { font-size: 24px; } .ctaSection { margin: 0 12px 12px; padding: 38px 24px; } }
 
 .hinodeBadge { background: var(--hn-ink); color: #fff; }

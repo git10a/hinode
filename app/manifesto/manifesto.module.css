@@ -38,13 +38,6 @@
     color: var(--hn-ink);
 }
 
-.divider {
-    width: 40px;
-    height: 1px;
-    background: var(--hn-surface);
-    margin: 4rem auto;
-    border: 0;
-}
 
 .section {
     margin-bottom: 3.5rem;
@@ -77,8 +70,6 @@
     text-align: center;
     margin: 2rem 0;
     padding: 1.4rem 0;
-    border-top: 1px solid var(--hn-line);
-    border-bottom: 1px solid var(--hn-line);
 }
 
 .closing {
@@ -89,14 +80,11 @@
     color: var(--hn-ink);
     font-weight: 500;
     margin-top: 5rem;
-    padding-top: 4rem;
-    border-top: 1px solid var(--hn-line);
 }
 
 .meta {
     margin-top: 5rem;
     padding-top: 2rem;
-    border-top: 1px solid var(--hn-line);
     text-align: center;
     font-size: 0.85rem;
     color: var(--hn-muted);
@@ -165,7 +153,6 @@
     .closing {
         font-size: 1.08rem;
         margin-top: 3.5rem;
-        padding-top: 3rem;
     }
 }
 
@@ -176,8 +163,6 @@
 .title { text-align: left; font-size: clamp(34px, 5vw, 62px); letter-spacing: .06em; }
 .subtitle { text-align: left; color: var(--hn-sun); margin-bottom: 70px; }
 .opening { text-align: left; font-size: 21px; }
-.divider { width: 100%; background: var(--hn-line); }
-.section { padding-top: 28px; }
 .sectionTitle { text-align: left; font-size: 25px; font-weight: 400; border: 0; padding: 0; }
 .closing { font-size: 27px; font-weight: 400; }
 @media(max-width:640px) { .manifestoPage { padding-top: 125px; } .container { padding: 0 24px; } .title { font-size: 34px; } .opening { font-size: 18px; } }

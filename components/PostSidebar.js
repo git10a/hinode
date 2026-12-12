@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from '@/components/SiteLink';
 import LocationPinIcon from '@/components/LocationPinIcon';
 import ParticipantPreview from '@/components/ParticipantPreview';
@@ -84,7 +85,7 @@ export default function PostSidebar({ nextEvent, runContext = null, contextEvent
                         rel="noopener noreferrer"
                         className={styles.sidebarJoinEvent}
                     >
-                        <img src="/assets/strava.png" alt="" loading="lazy" decoding="async" className={styles.sidebarJoinLogo} />
+                        <Image width={24} height={24} unoptimized src="/assets/strava.png" alt="" loading="lazy" decoding="async" className={styles.sidebarJoinLogo} />
                         Stravaで参加する
                         <span className={styles.sidebarBtnArrow} aria-hidden="true">›</span>
                     </a>
@@ -106,7 +107,7 @@ export default function PostSidebar({ nextEvent, runContext = null, contextEvent
                             rel="noopener noreferrer"
                             className={styles.sidebarBtnTertiary}
                         >
-                            <img src="/assets/strava.png" alt="" loading="lazy" decoding="async" className={styles.sidebarBtnLogo} />
+                            <Image width={24} height={24} unoptimized src="/assets/strava.png" alt="" loading="lazy" decoding="async" className={styles.sidebarBtnLogo} />
                             Stravaクラブを見る
                             <span className={styles.sidebarBtnArrow} aria-hidden="true">›</span>
                         </a>

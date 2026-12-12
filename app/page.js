@@ -1,31 +1,9 @@
-import HomeContent from '@/components/HomeContent';
-import { sortBlogPosts } from '@/lib/blogPosts';
-import { getAllBlogPosts } from '@/lib/blogSource';
-import { getRunCount } from '@/lib/runCount';
-import { getUpcomingGroupEvents } from '@/lib/strava';
+import HomeContent from '../components/HomeContent';
+import { getRunSchedule } from '../lib/strava';
 
-export const revalidate = 900;
-
-async function getLatestPosts() {
-    try {
-        return sortBlogPosts(await getAllBlogPosts()).slice(0, 3);
-    } catch (error) {
-        console.error('Failed to fetch latest posts:', error);
-        return [];
-    }
-}
+export const revalidate = 300;
 
 export default async function Home() {
-    const [latestPosts, upcomingEvents, runCount] = await Promise.all([
-        getLatestPosts(),
-        getUpcomingGroupEvents(),
-        getRunCount(),
-    ]);
-    return (
-        <HomeContent
-            latestPosts={latestPosts}
-            upcomingEvents={upcomingEvents}
-            runCount={runCount}
-        />
-    );
+    const { events, now } = await getRunSchedule();
+    return <HomeContent events={events} now={now} />;
 }

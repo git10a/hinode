@@ -78,7 +78,6 @@
     gap: 0.6rem;
     margin: 0 0 1.8rem;
     padding: 0 0 1.8rem;
-    border-bottom: 1px solid var(--hn-line);
 }
 
 .toc a {
@@ -109,13 +108,9 @@
 
 .section {
     padding: 2.5rem 0;
-    border-bottom: 1px solid var(--hn-line);
     scroll-margin-top: 7rem;
 }
 
-.section:last-child {
-    border-bottom: none;
-}
 
 .section h2 {
     margin: 0 0 1rem;
@@ -341,8 +336,8 @@
 /* Shared editorial direction: page-specific composition. */
 
 .intro { box-shadow: none; background: var(--hn-surface); border: 0; }
-.toc a { background: transparent; border-width: 0 0 1px; padding: 10px 6px; }
-.section { padding: 34px 0; border-top: 1px solid var(--hn-line); }
+.toc a { background: transparent; border-width: 0; padding: 10px 6px; }
+.section { padding: 24px 0; }
 .section h2 { font-weight: 500; }
 .cta { background: var(--hn-surface); box-shadow: none; }
 

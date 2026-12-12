@@ -1,15 +1,7 @@
 import Link from '@/components/SiteLink';
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
-import styles from './for-organizers.module.css';
+import { Arrow } from '../../components/Marks';
 
-const CONTACT_HREF = {
-    pathname: '/contact',
-    query: {
-        type: 'work',
-        category: 'HINODE拠点導入',
-    },
-};
-
+const SITE_URL = 'https://hinode-run.com';
 export const metadata = {
     title: '地域・企業との取り組み｜HINODE',
     description: 'HINODEの拠点導入、地域ラン企画、ランニングイベント、Web制作についてご相談いただけます。',
@@ -20,16 +12,16 @@ export const metadata = {
         title: '地域・企業との取り組み｜HINODE',
         description: 'HINODEの拠点導入、地域ラン企画、ランニングイベント、Web制作についてご相談いただけます。',
         url: `${SITE_URL}/for-organizers`,
-        siteName: SITE_NAME,
+        siteName: 'HINODE',
         locale: 'ja_JP',
         type: 'website',
-        images: [DEFAULT_OG_IMAGE],
+        images: ['/assets/ogp-home.jpg'],
     },
     twitter: {
         card: 'summary_large_image',
         title: '地域・企業との取り組み｜HINODE',
         description: 'HINODEの拠点導入、地域ラン企画、ランニングイベント、Web制作についてご相談いただけます。',
-        images: [DEFAULT_OG_IMAGE],
+        images: ['/assets/ogp-home.jpg'],
     },
 };
 
@@ -56,79 +48,28 @@ const SUPPORT_ITEMS = [
     },
 ];
 
-const CONSULTATION_ITEMS = [
-    '新しいマラソン大会やランニングイベントを立ち上げたい',
-    '現在の大会サイトが分かりづらく、必要な情報が伝わっていない',
-    '自治体の地域資源を生かしたランニングイベントを企画したい',
-    '企業のランニング企画を、参加者に届く形で発信したい',
-];
-
 export default function ForOrganizersPage() {
     return (
-        <section className={styles.page}>
-            <div className={styles.container}>
-                <div className={styles.hero}>
-                    <p className={styles.eyebrow}>FOR ORGANIZERS</p>
-                    <h1 className={styles.title}>大会・自治体・企業の方へ</h1>
-                    <p className={styles.catch}>
-                        街に、走り続けられる<br className={styles.mobileBreak} />
-                        朝の場所をつくる。
-                    </p>
-                    <p className={styles.lead}>
-                        HINODEでは、地域・施設・企業と一緒に、朝ラン拠点の導入、地域ラン企画、
-                        ランニングイベント、Web制作に取り組んでいます。
-                    </p>
-                </div>
-
-                <div className={styles.intro}>
-                    <h2>通常開催のコミュニティを最優先にします</h2>
-                    <p>
-                        通常開催の参加者を商品やサービスの営業対象にはしません。協業する場合も、参加や購入を条件にせず、
-                        HINODEの撮影方針と参加ルールを守ります。
-                    </p>
-                    <p>
-                        そのうえで、地域に無理なく続く仕組みと、参加者に必要な情報を一緒に整理します。
-                    </p>
-                </div>
-
-                <section className={styles.section}>
-                    <p className={styles.sectionLabel}>WHAT WE SUPPORT</p>
-                    <h2 className={styles.sectionTitle}>支援できること</h2>
-                    <div className={styles.supportList}>
-                        {SUPPORT_ITEMS.map((item) => (
-                            <article key={item.number} className={styles.supportItem}>
-                                <span className={styles.number}>{item.number}</span>
-                                <div>
-                                    <h3>{item.title}</h3>
-                                    <p>{item.description}</p>
-                                </div>
-                            </article>
-                        ))}
-                    </div>
-                </section>
-
-                <section className={styles.section}>
-                    <p className={styles.sectionLabel}>CONSULTATION</p>
-                    <h2 className={styles.sectionTitle}>こんなご相談から</h2>
-                    <ul className={styles.consultationList}>
-                        {CONSULTATION_ITEMS.map((item) => (
-                            <li key={item}>{item}</li>
-                        ))}
-                    </ul>
-                </section>
-
-                <section className={styles.cta}>
-                    <p className={styles.sectionLabel}>CONTACT</p>
-                    <h2>まずは、企画の段階からご相談ください</h2>
-                    <p>
-                        開催時期や現在決まっていることを伺い、必要な支援範囲を一緒に整理します。
-                        まだ構想段階でも問題ありません。
-                    </p>
-                    <Link href={CONTACT_HREF} className={styles.ctaButton}>
-                        取り組みについて相談する
+        <div className="hn-page hn-wrap hn-narrow">
+            <h1>大会・自治体・企業の方へ</h1>
+            <p className="hn-lead">ご相談の内容を選ぶと、該当するお問い合わせフォームが開きます。</p>
+            <div className="hn-index">
+                {SUPPORT_ITEMS.map(({ title, description }) => (
+                    <Link key={title} href={{ pathname: '/contact', query: {
+                        type: 'work', category: title === 'Web制作' ? '大会・ランニングイベントのWeb制作' : title,
+                    } }}>
+                        <div><h2>{title}</h2><p>{description}</p></div><Arrow />
                     </Link>
-                </section>
+                ))}
             </div>
-        </section>
+            <div className="hn-note">
+                <h2>協業にあたって</h2>
+                <p>通常の朝ランでは、参加者への営業や商品の販売は行いません。協業企画での撮影には、対象となる方の同意が必要です。</p>
+            </div>
+            <div className="hn-options">
+                <Link href="/press">プレスキット <Arrow size={17} /></Link>
+                <Link href="/contact?type=work">その他のご相談 <Arrow size={17} /></Link>
+            </div>
+        </div>
     );
 }

@@ -1,325 +1,40 @@
-import Image from 'next/image';
 import Link from '@/components/SiteLink';
-import JsonLd from '@/components/JsonLd';
-import LocationPinIcon from '@/components/LocationPinIcon';
-import ParticipantPreview from '@/components/ParticipantPreview';
-import PostBottomStrip from '@/components/PostBottomStrip';
-import ShareScheduleButton from '@/components/ShareScheduleButton';
-import { PHOTOGRAPHY_POLICY } from '@/lib/communityPolicy';
-import { formatMonthDayJst } from '@/lib/jstDate';
-import { FIRST_CHOICE_RUN, WEEKDAY_TIME_LABEL, findUpcomingEventForRun, getNextRunStart } from '@/lib/regularRuns';
-import { STRAVA_CLUB_URL, stravaEventUrl } from '@/lib/site';
-import { getUpcomingGroupEvents } from '@/lib/strava';
-import { createFaqJsonLd } from '@/lib/structuredData';
-import styles from './first-run.module.css';
+import { Arrow } from '../../components/Marks';
+import { Questions } from '../../components/Questions';
 
 export const metadata = {
-    title: 'HINODE初参加ガイド｜初めて朝ランに参加する方へ',
-    description: 'HINODEの初参加ガイドです。おすすめの回、当日の流れ、集合場所での合流、初心者やひとり参加の不安、ペース、服装、荷物、写真方針、Strava、雨天時の確認方法をまとめています。',
+    title: '初めての方へ｜HINODEの朝ラン',
+    description: 'HINODEは予約不要・参加無料。初めての朝ランの準備から、当日の合流方法、走るペースや荷物について。',
 };
 
-export const revalidate = 900;
-
-const QUICK_FACTS = [
-    '予約不要',
-    '参加無料',
-    '1人参加歓迎',
-    '撮影なし',
-    '誰とも話さなくてOK',
-    '途中離脱OK',
-    '歩いてOK',
-    '服装自由',
-];
-
-const FLOW_STEPS = [
-    {
-        title: '行けそうな回を選ぶ',
-        text: '開催日程をご覧ください。初めてなら日曜の代々木公園ランがおすすめです。',
-    },
-    {
-        title: '集合時間の少し前に着く',
-        text: '走れる服装でお越しください。荷物がある方は、駅のロッカーやランステ利用がおすすめです。',
-    },
-    {
-        title: '黒いHINODE Tシャツが目印',
-        text: '背中に「HINODE」と書かれた黒いTシャツを着た運営メンバーが目印です。声をかけても、無言で合流しても大丈夫です。',
-        image: '/assets/hinodet.jpeg',
-    },
-    {
-        title: 'ゆっくりめに走る',
-        text: '会話できるくらいのペースで走ります。歩いても、途中離脱しても、その日の体調に合わせて大丈夫です。',
-    },
-    {
-        title: '走り終わったら自由解散',
-        text: '予定がある方はそのまま解散できます。時間があればカフェに行ったりします。',
-    },
-];
-
-const COMMUNITY_SNAPSHOTS = [
-    {
-        value: '10代〜60代',
-        title: '幅広い年齢層',
-        body: '中心は25〜35歳くらいですが、毎回いろいろな年代の方が参加しています。',
-    },
-    {
-        value: '6:4くらい',
-        title: '男女比の目安',
-        body: '男性が少し多めですが、男女どちらかに偏りすぎた雰囲気ではありません。',
-    },
-    {
-        value: '体感8割ほど',
-        title: 'ラン歴1年以内',
-        body: '走り始めてまだ長くない人も多いです。長く走っている人も、グループランではゆっくり走ります。',
-    },
-];
-
-const GUIDE_CARDS = [
-    {
-        title: 'どの回がおすすめ？',
-        body: `まずは${FIRST_CHOICE_RUN.dayTimeLabel}の${FIRST_CHOICE_RUN.name}がおすすめです。距離は${FIRST_CHOICE_RUN.distance}で、平日${WEEKDAY_TIME_LABEL}の回より時間にも余裕があります。`,
-    },
-    {
-        title: '速そうで怖い',
-        body: 'HINODEは距離やスピードを求める練習会ではありません。普段からよく走る人も、グループランでは会話できるくらいのペースで走ります。',
-    },
-    {
-        title: '初心者でも本当に参加できる？',
-        body: 'できます。代々木公園は約2〜4km、目黒川は約4kmです。皇居は5kmでアップダウンもあるので、体力にまだ自信がない方は皇居以外からがおすすめです。',
-    },
-    {
-        title: 'ひとり参加で浮かない？',
-        body: '浮きません。一人参加の人の方が多く、過度な自己紹介もありません。呼ばれたい名前だけ言って、すぐに走り出すくらいの気軽さです。',
-    },
-    {
-        title: '集合場所ではどう合流する？',
-        body: '集合場所に着いたら、背中に「HINODE」と書かれた黒いTシャツを着た運営メンバーを目印にしてください。',
-    },
-    {
-        title: 'どんなペース？',
-        body: '目安は1kmあたり6〜7分台くらいです。会話しながら走れるペースで、歩いても途中離脱してもまったく問題ありません。',
-    },
-    {
-        title: 'どんな人が来る？',
-        body: '10代から60代まで幅広く、中心は25〜35歳くらいです。朝に走る習慣をつけたい人、1人では続きにくい人も来ています。',
-    },
-    {
-        title: '走ったあと、交流はある？',
-        body: '行きたい人だけカフェに行くことがあります。次の予定に向かっても、追加で走りに行ってもまったく問題ありません。',
-    },
-    {
-        title: '途中で離脱しても大丈夫？',
-        body: '大丈夫です。きつければ歩いても、先に帰ってもかまいません。走った後も自由解散です。',
-    },
-    {
-        title: '参加費や予約は必要？',
-        body: '無料です。予約も不要で、開催日の5分前に集合場所へ来てもらえれば参加できます。',
-    },
-    {
-        title: '写真や動画に写る？',
-        body: PHOTOGRAPHY_POLICY.standard,
-    },
-    {
-        title: 'Stravaは必須？',
-        body: '任意です。参加表明をしなくても、集合場所へ来れば参加できます。使っている方は、開催確認やラン記録に利用できます。',
-    },
-    {
-        title: '荷物・ランステ・服装はどうする？',
-        body: (
-            <>
-                代々木公園で走る場合は、Runtrip BASEでHINODEのメンバーと伝えるとタオルが無料で使えます。
-                <Link href="/blog/4n3rlaujfpd9" className={styles.inlineLink}>（詳しくはこちら）</Link>
-            </>
-        ),
-        schemaText: '代々木公園で走る場合は、Runtrip BASEでHINODEのメンバーと伝えるとタオルが無料で使えます。詳しくはこちら: https://hinode-run.com/blog/4n3rlaujfpd9',
-    },
-    {
-        title: 'シューズはどう選べばいい？',
-        body: '最初は手持ちの走れるスニーカーで大丈夫です。',
-    },
-    {
-        title: '雨の日はどうなる？',
-        body: '雨天は基本中止です。開催可否は当日のInstagramまたはStravaで案内するので、家を出る前に確認してください。',
-    },
-];
-
-// body がJSXの項目は、構造化データ用のプレーンテキストを schemaText に持つ
-const FAQ_JSON_LD = createFaqJsonLd(
-    GUIDE_CARDS.map((item) => ({ question: item.title, answer: item.schemaText || item.body }))
-);
-
-export default async function FirstRunPage() {
-    const upcomingEvents = await getUpcomingGroupEvents();
-    const firstChoiceEvent = findUpcomingEventForRun(upcomingEvents, FIRST_CHOICE_RUN);
-    const firstChoiceDate = formatMonthDayJst(firstChoiceEvent?.startAt || getNextRunStart(FIRST_CHOICE_RUN));
-    const firstChoiceStravaHref = firstChoiceEvent ? stravaEventUrl(firstChoiceEvent.eventId) : null;
-
+export default function FirstRun() {
     return (
-        <div className={styles.page}>
-            <JsonLd data={FAQ_JSON_LD} />
-
-            <div className={styles.pageInner}>
-                <section className={styles.hero}>
-                    <div className={styles.heroCopy}>
-                        <p className="editorial-eyebrow">YOUR FIRST MORNING</p>
-                        <h1 className={styles.title}>
-                            初めてHINODEに参加する方へ
-                        </h1>
-                        <p className={styles.lead}>
-                            HINODEは、予約不要・参加無料・1人参加歓迎の朝ランコミュニティです。
-                            誰とも話さず走って、そのまま帰っても大丈夫です。
-                        </p>
-                        <div className={styles.quickFacts} aria-label="初参加で知っておきたいこと">
-                            {QUICK_FACTS.map((fact) => <span key={fact}>{fact}</span>)}
-                        </div>
-                        <div className={styles.heroActions}>
-                            <Link href="/schedule" className={styles.primaryCta}>
-                                開催スケジュールを見る →
-                            </Link>
-                            <a href={STRAVA_CLUB_URL} target="_blank" rel="noopener noreferrer" className={styles.secondaryCta}>
-                                Strava（参加表明は任意）
-                            </a>
-                        </div>
-                    </div>
-                    <div className={styles.heroImageWrap}>
-                        <Image
-                            src="/assets/PXL_20260108_221045036.jpg"
-                            alt="朝の光の中で走るHINODEメンバー"
-                            width={1294}
-                            height={1726}
-                            sizes="(max-width: 900px) 100vw, 520px"
-                            priority
-                            className={styles.heroImage}
-                        />
-                    </div>
+        <div className="hn-page hn-wrap hn-narrow">
+            <h1>初めての方へ</h1>
+            <p className="hn-lead">ひとりで来ても、顔見知りがいなくても大丈夫。予約も参加費もいりません。</p>
+            <div className="hn-steps">
+                <section>
+                    <h2>行きやすい場所を選ぶ</h2>
+                    <p>迷ったら、短い距離から走れる日曜の<Link href="/locations/yoyogi">代々木公園</Link>がおすすめです。</p>
                 </section>
+                <section>
+                    <h2>スタートの5分前に集合</h2>
+                    <p>走れる服装で、直接集合場所へお越しください。</p>
+                </section>
+                <section>
+                    <h2>会話できる速さで走る</h2>
+                    <p>1kmあたり6〜7分台が目安です。途中で歩いたり、早めに切り上げたりしても大丈夫。走ったあとは自由解散です。</p>
+                </section>
+                <Link className="hn-button" href="/schedule">開催日程を見る <Arrow size={19} /></Link>
             </div>
-
-            <section className={`${styles.sectionBand} ${styles.sectionBandWarm}`} aria-labelledby="flow-title">
-                <div className={styles.sectionInner}>
-                    <div className={styles.sectionHead}>
-                        <h2 id="flow-title" className={styles.sectionTitle}>当日の流れ</h2>
-                    </div>
-                    <ol className={styles.flowList}>
-                        {FLOW_STEPS.map((step, index) => (
-                            <li key={step.title} className={styles.flowItem}>
-                                <span className={styles.flowNumber}>{String(index + 1).padStart(2, '0')}</span>
-                                <div>
-                                    <h3>{step.title}</h3>
-                                    <p>{step.text}</p>
-                                    {step.image && (
-                                        <Image
-                                            src={step.image}
-                                            alt="背中にHINODEと書かれた黒いTシャツ"
-                                            width={1456}
-                                            height={1118}
-                                            sizes="(max-width: 768px) 100vw, 680px"
-                                            className={styles.markerImage}
-                                        />
-                                    )}
-                                </div>
-                            </li>
-                        ))}
-                    </ol>
-                </div>
-            </section>
-
-            <section className={`${styles.sectionBand} ${styles.sectionBandChoice}`} aria-labelledby="quick-title">
-                <div className={styles.sectionInner}>
-                    <div className={styles.sectionHead}>
-                        <h2 id="quick-title" className={styles.sectionTitle}>最初は{FIRST_CHOICE_RUN.dayTimeLabel}の{FIRST_CHOICE_RUN.name}がおすすめです</h2>
-                        <p className={styles.sectionLead}>
-                            平日{WEEKDAY_TIME_LABEL}の回より時間に余裕があり、距離も{FIRST_CHOICE_RUN.distance}。初めての方が入りやすい回です。
-                        </p>
-                    </div>
-                    <article className={styles.firstChoiceCard}>
-                        <div className={styles.firstChoiceThumb}>
-                            <Image
-                                src={FIRST_CHOICE_RUN.image}
-                                alt={FIRST_CHOICE_RUN.place}
-                                fill
-                                sizes="(max-width: 768px) 100vw, 300px"
-                            />
-                        </div>
-                        <div className={styles.firstChoiceBody}>
-                            <p className={styles.firstChoiceMeta}>
-                                {firstChoiceDate && (
-                                    <span className={styles.firstChoiceDate}>{firstChoiceDate}</span>
-                                )}
-                                <span className={styles.firstChoiceDayTime}>{FIRST_CHOICE_RUN.day} {FIRST_CHOICE_RUN.timeRaw}</span>
-                            </p>
-                            <h3 className={styles.firstChoicePlace}>{FIRST_CHOICE_RUN.place}</h3>
-                            <p className={styles.firstChoiceLocation}>
-                                <LocationPinIcon className={styles.firstChoiceLocationIcon} />
-                                {FIRST_CHOICE_RUN.meetingShort}
-                            </p>
-                            <ParticipantPreview
-                                count={firstChoiceEvent?.participantCount}
-                                participants={firstChoiceEvent?.participants || []}
-                                className={styles.firstChoiceParticipants}
-                            />
-                            <div className={styles.firstChoiceActions}>
-                                <Link href={FIRST_CHOICE_RUN.scheduleHref} className={styles.firstChoicePrimaryButton}>
-                                    集合場所と参加方法を見る
-                                </Link>
-                                {firstChoiceStravaHref && (
-                                    <a
-                                        href={firstChoiceStravaHref}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className={styles.firstChoiceSubButton}
-                                    >
-                                        Stravaページを見る
-                                    </a>
-                                )}
-                                <ShareScheduleButton
-                                    path={FIRST_CHOICE_RUN.scheduleHref}
-                                    className={styles.firstChoiceShareButton}
-                                />
-                            </div>
-                        </div>
-                    </article>
-                </div>
-            </section>
-
-            <section className={styles.sectionBand} aria-labelledby="people-title">
-                <div className={styles.sectionInner}>
-                    <div className={styles.sectionHead}>
-                        <h2 id="people-title" className={styles.sectionTitle}>実際に来ている人</h2>
-                        <p className={styles.sectionLead}>
-                            初参加やひとり参加の人も多く、速さや経験よりも朝に集まって走ることを大切にしています。
-                        </p>
-                    </div>
-                    <div className={styles.snapshotGrid}>
-                        {COMMUNITY_SNAPSHOTS.map((item) => (
-                            <article key={item.title} className={styles.snapshotItem}>
-                                <p className={styles.snapshotValue}>{item.value}</p>
-                                <h3>{item.title}</h3>
-                                <p>{item.body}</p>
-                            </article>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <section className={`${styles.sectionBand} ${styles.sectionBandGreen}`} aria-labelledby="guide-title">
-                <div className={styles.sectionInner}>
-                    <div className={styles.sectionHead}>
-                        <h2 id="guide-title" className={styles.sectionTitle}>初参加前に気になること</h2>
-                    </div>
-                    <div className={styles.questionList}>
-                        {GUIDE_CARDS.map((item) => (
-                            <details key={item.title} className={styles.questionItem}>
-                                <summary>
-                                    <span>{item.title}</span>
-                                </summary>
-                                <p>{item.body}</p>
-                            </details>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            <PostBottomStrip compact />
+            <div className="hn-note">
+                <h2>よくある質問</h2>
+                <Questions brief />
+            </div>
+            <div className="hn-options">
+                <Link href="/faq">質問をすべて見る <Arrow size={17} /></Link>
+                <Link href="/rules">参加ルール <Arrow size={17} /></Link>
+            </div>
         </div>
     );
 }

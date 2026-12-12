@@ -1,55 +1,25 @@
-import Image from 'next/image';
 import Link from '@/components/SiteLink';
-import { CITIES, getCityRuns } from '@/lib/cities';
-import { RUN_PLACES_BY_REGION_LABEL } from '@/lib/regularRuns';
-import styles from './cities.module.css';
+import { Arrow } from '../../components/Marks';
+import { CITIES } from '../../lib/cities';
 
 export const metadata = {
-    title: '開催都市｜HINODE',
-    description: `HINODEの開催都市と拠点を紹介します。現在は${RUN_PLACES_BY_REGION_LABEL}で毎週開催しています。`,
+    title: '開催エリア｜HINODE',
+    description: '東京・千葉の朝ランの開催場所と参加方法。京都は現在休止中です。',
 };
 
 export default function CitiesPage() {
     return (
-        <main className={styles.page}>
-            <div className={styles.container}>
-                <p className={styles.eyebrow}>CITIES</p>
-                <h1 className={styles.title}>朝に走る場所を、各地へ。</h1>
-                <p className={styles.lead}>
-                    HINODEは東京を中心に毎週開催しています。都市が増えても、参加無料・予約不要・競争しない・撮影しない方針は変わりません。
-                </p>
-
-                <div className={styles.cityGrid}>
-                    {CITIES.map((city) => {
-                        const runs = getCityRuns(city.slug);
-                        return (
-                            <article key={city.slug} className={styles.cityCard}>
-                                <div className={styles.cityImage}>
-                                    <Image src={city.image} alt={`${city.name}のHINODE`} fill sizes="(max-width: 768px) 100vw, 520px" />
-                                </div>
-                                <div className={styles.cityBody}>
-                                    <div className={styles.cityHeading}>
-                                        <h2>{city.label}</h2>
-                                        <span>{city.status}</span>
-                                    </div>
-                                    <p>{city.description}</p>
-                                    {runs.length > 0 && <p className={styles.locationCount}>{runs.length}拠点で定期開催</p>}
-                                    <Link href={`/cities/${city.slug}`} className={styles.cityLink}>
-                                        {city.name}の開催情報を見る →
-                                    </Link>
-                                </div>
-                            </article>
-                        );
-                    })}
-                </div>
-
-                <section className={styles.startCta}>
-                    <p className={styles.eyebrow}>START IN YOUR CITY</p>
-                    <h2>自分の街でHINODEを始めたい方へ</h2>
-                    <p>参加したい方も、ホストとして始めたい方も、まずはエリアと希望曜日だけ教えてください。</p>
-                    <Link href="/start" className={styles.primaryButton}>募集ページを見る →</Link>
-                </section>
+        <div className="hn-page hn-wrap hn-narrow">
+            <h1>開催エリア</h1>
+            <div className="hn-index">
+                {CITIES.map(city => (
+                    <Link key={city.slug} href={'/cities/' + city.slug}>
+                        <div><h2>{city.name}</h2><p>{city.description}</p></div>
+                        <Arrow />
+                    </Link>
+                ))}
             </div>
-        </main>
+            <div className="hn-options"><Link href="/start">自分の街で始める <Arrow size={17} /></Link></div>
+        </div>
     );
 }

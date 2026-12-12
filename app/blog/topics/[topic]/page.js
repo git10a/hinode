@@ -76,10 +76,10 @@ export default async function BlogTopicPage({ params }) {
                 </div>
             </header>
 
-            <main className={styles.topicMain}>
+            <div className={styles.topicMain}>
                 <PostGrid posts={posts} />
                 <Link href="/blog" className={styles.backLink}>← すべての記事を見る</Link>
-            </main>
+            </div>
         </div>
     );
 }

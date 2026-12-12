@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import defaultStyles from './ParticipantPreview.module.css';
 
 const DEFAULT_CLASSES = {
@@ -26,7 +27,7 @@ export default function ParticipantPreview({
             {participants.length > 0 && (
                 <span className={classes.avatars} aria-hidden="true">
                     {participants.map((participant) => (
-                        <img
+                        <Image width={32} height={32} unoptimized
                             key={participant.id}
                             src={participant.image}
                             alt=""

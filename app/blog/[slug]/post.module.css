@@ -32,7 +32,6 @@
 .articleHeader {
     margin-bottom: 3rem;
     padding-bottom: 2rem;
-    border-bottom: 1px solid var(--hn-line);
 }
 
 .dateMeta {
@@ -136,12 +135,8 @@
 .tocItem,
 .tocItemSub {
     line-height: 1.55;
-    border-bottom: 1px solid var(--hn-line);
 }
 
-.tocList li:last-child {
-    border-bottom: none;
-}
 
 .tocLink {
     display: block;
@@ -198,7 +193,6 @@
     max-width: 100%;
     margin: 2.8rem 0 0.95rem;
     padding-bottom: 0.45rem;
-    border-bottom: 1px solid var(--hn-line);
     font-size: 1.16rem;
 }
 
@@ -367,8 +361,8 @@
 
 .content a {
     color: var(--hn-sun);
-    text-decoration: none;
-    border-bottom: 1px solid var(--hn-line);
+    text-decoration: underline;
+    text-underline-offset: 3px;
     transition: border-color 0.2s, color 0.2s;
 }
 
@@ -764,7 +758,6 @@
     margin: 0 0 1.5rem;
     letter-spacing: 0.08em;
     padding-bottom: 0.8rem;
-    border-bottom: 1px solid var(--hn-line);
 }
 
 .relatedGrid {
@@ -829,7 +822,6 @@
     margin: 5rem calc(var(--bottom-strip-page-gutter, 1.5rem) * -1) -4rem;
     padding: 4rem 1.5rem;
     background: var(--hn-surface);
-    border-top: 1px solid var(--hn-line);
 }
 
 .bottomStripCompact {
@@ -1100,11 +1092,11 @@
 .articleHeader { margin-bottom: 40px; padding-bottom: 32px; }
 .dateLabel { color: var(--hn-muted); }
 .content { color: var(--hn-ink); line-height: 2.2; }
-.content h2 { border-left: 0; border-top: 1px solid var(--hn-line); padding: 30px 0 0; font-size: 26px; font-weight: 500; }
+.content h2 { border-left: 0; padding: 0; font-size: 26px; font-weight: 500; }
 .content h3 { font-weight: 500; }
 .toc { background: var(--hn-surface); padding: 28px; }
 .sidebar { top: 125px; }
-.sidebarCard { background: transparent; box-shadow: none; border: 0; border-top: 1px solid var(--hn-line); border-bottom: 1px solid var(--hn-line); padding: 24px 0; }
+.sidebarCard { background: transparent; box-shadow: none; border: 0; padding: 24px 0; }
 .inlineCta { background: var(--hn-surface); border: 0; }
 .relatedCard { border: 0; background: transparent; }
 .relatedBody { padding-left: 0; padding-right: 0; }

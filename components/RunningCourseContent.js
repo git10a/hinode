@@ -1,5 +1,6 @@
 'use client';
 
+import Link from '@/components/SiteLink';
 import Image from 'next/image';
 import RUNNING_COURSES from '@/lib/runningCourses';
 import { INSTAGRAM_URL, STRAVA_APP_LINK } from '@/lib/site';
@@ -83,11 +84,11 @@ export default function RunningCourseContent() {
                     <div className={styles.fadeIn}>
                         <p className={styles.ctaText}>
                             各コースの距離・設備・日の出ポイントは
-                            <a href="/courses" className={styles.link}>東京の朝ランコースガイド</a>で詳しく解説しています。
+                            <Link href="/courses" className={styles.link}>東京の朝ランコースガイド</Link>で詳しく解説しています。
                         </p>
                         <p className={styles.ctaText}>
                             一緒に日の出で走りませんか？<br />
-                            スケジュールは<a href="/schedule" className={styles.link}>こちら</a>、
+                            スケジュールは<Link href="/schedule" className={styles.link}>こちら</Link>、
                             詳しい情報は<a href={STRAVA_APP_LINK} className={styles.link} target="_blank" rel="noopener noreferrer">Strava</a>や
                             <a href={INSTAGRAM_URL} className={styles.link} target="_blank" rel="noopener noreferrer">Instagram</a>をご覧ください。
                         </p>

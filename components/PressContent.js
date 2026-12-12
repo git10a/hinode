@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from '@/components/SiteLink';
 import { DAY_LABELS_JP } from '@/lib/jstDate';
 import { REGULAR_RUNS, RUN_PLACES_LABEL } from '@/lib/regularRuns';
@@ -54,7 +55,6 @@ const PRESS_PHOTOS = [
     { src: '/assets/Kokyo.jpg', download: 'hinode-kokyo.jpg', label: '皇居', size: '1296×1728' },
     { src: '/assets/Meguro.jpg', download: 'hinode-meguro.jpg', label: '目黒川', size: '1298×1730' },
     { src: '/assets/Yoyogi.jpg', download: 'hinode-yoyogi.jpg', label: '代々木公園', size: '1672×941' },
-    { src: '/assets/hinodet.jpeg', download: 'hinode-tshirt.jpg', label: '目印の黒いTシャツ(背中)', size: '1448×1086' }
 ];
 
 // ダウンロード可能なロゴ（クレジット表記: Logo: HINODE）
@@ -83,7 +83,7 @@ export default function PressContent({ memberCount = null, runCount = null }) {
                 </p>
 
                 <div className={`${styles.lead} ${styles.fadeIn}`}>
-                    HINODEは、日の出前に集まり日の出とともに走る、東京の朝ランコミュニティ。週3日、{RUN_PLACES_LABEL}で予約不要・参加無料で開催しています。背中に「HINODE」と書かれた黒いTシャツが目印です。速さや経験を問わず、「人と競争するのではなく、自分との約束を守り続ける」ことを中心に据えたランニングコミュニティです。
+                    HINODEは、日の出前に集まり日の出とともに走る、東京・千葉の朝ランコミュニティ。週3日、{RUN_PLACES_LABEL}で予約不要・参加無料で開催しています。速さや経験を問わず、「人と競争するのではなく、自分との約束を守り続ける」ことを中心に据えたランニングコミュニティです。
                 </div>
 
                 {/* 取材サマリー */}
@@ -105,7 +105,6 @@ export default function PressContent({ memberCount = null, runCount = null }) {
                             <tr><th>設立</th><td>2025年11月</td></tr>
                             <tr><th>参加費</th><td>無料</td></tr>
                             <tr><th>参加方法</th><td>予約不要。集合時間の5分前に集合場所へ来るだけ</td></tr>
-                            <tr><th>目印</th><td>背中に「HINODE」と書かれた黒いTシャツ</td></tr>
                         </tbody>
                     </table>
 
@@ -219,7 +218,7 @@ export default function PressContent({ memberCount = null, runCount = null }) {
                             >
                                 <span className={styles.assetThumb}>
                                     {/* 原本をそのまま配布するため next/image ではなく素の img を使用 */}
-                                    <img src={photo.src} alt={photo.label} loading="lazy" />
+                                    <Image width={400} height={265} unoptimized src={photo.src} alt={photo.label} loading="lazy" />
                                 </span>
                                 <span className={styles.assetMeta}>
                                     <span className={styles.assetLabel}>{photo.label}</span>
@@ -240,7 +239,7 @@ export default function PressContent({ memberCount = null, runCount = null }) {
                                 download={logo.download}
                             >
                                 <span className={`${styles.assetThumb} ${styles.assetThumbLogo} ${logo.dark ? styles.assetThumbDark : ''}`}>
-                                    <img src={logo.src} alt={logo.label} loading="lazy" />
+                                    <Image width={270} height={178} unoptimized src={logo.src} alt={logo.label} loading="lazy" />
                                 </span>
                                 <span className={styles.assetMeta}>
                                     <span className={styles.assetLabel}>{logo.label}</span>
@@ -258,8 +257,8 @@ export default function PressContent({ memberCount = null, runCount = null }) {
 
                     <h3 className={styles.subTitle}>引用可能なテキスト</h3>
                     <ul className={styles.list}>
-                        <li><a className={styles.link} href="/manifesto">マニフェスト</a></li>
-                        <li><a className={styles.link} href="/blog">公式ブログ</a></li>
+                        <li><Link className={styles.link} href="/manifesto">マニフェスト</Link></li>
+                        <li><Link className={styles.link} href="/blog">公式ブログ</Link></li>
                         <li>HP掲載のコピー・FAQはすべて引用可</li>
                     </ul>
                 </div>
