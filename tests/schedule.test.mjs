@@ -130,3 +130,13 @@ test('読み替えの対象でない記事は、どの季節でもそのまま�
     assert.equal(normalizeBlogPostForSeason(post, 'summer'), post);
     assert.equal(normalizeBlogPostForSeason(null, 'summer'), null);
 });
+
+test('テレビ紹介記事から廃止した集合の目印だけを除く', () => {
+    const post = {
+        id: 'kl53e9-e3_z',
+        content: '<p>集合場所</p><p>背中に「HINODE」と書かれた黒いTシャツを着たスタッフが目印です。</p><p>夏のTシャツ</p>',
+    };
+    for (const season of ['standard', 'summer']) {
+        assert.equal(normalizeBlogPostForSeason(post, season).content, '<p>集合場所</p><p>夏のTシャツ</p>');
+    }
+});
