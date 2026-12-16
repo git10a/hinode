@@ -49,7 +49,7 @@ export function ScheduleList(props) {
 
 export default function RunList({ events, initialTime, full = false, week = 0, venue = '', onChange }) {
     const now = useClock(initialTime);
-    const { from, until, items } = runWeek(now, upcomingRuns(now, events), week);
+    const { from, until, items, newYearBreak } = runWeek(now, upcomingRuns(now, events), week);
     const groups = new Map();
     for (const run of items) {
         if (venue && venue !== run.id) continue;
@@ -72,6 +72,7 @@ export default function RunList({ events, initialTime, full = false, week = 0, v
                 </div>
             )}
             <div className={styles.list}>
+                {newYearBreak && <p>12/25（金）〜1/9（土）は年末年始のお休みです。1/10（日）から再開します。</p>}
                 {[...groups.values()].map((runs, index, entries) => {
                     const { start, label, weekday, time, date } = runs[0];
                     const newDay = index > 0 && entries[index - 1][0].date !== date;
@@ -87,7 +88,7 @@ export default function RunList({ events, initialTime, full = false, week = 0, v
                         </section>
                     );
                 })}
-                {!groups.size && <p>この期間に該当する予定はありません。</p>}
+                {!groups.size && !newYearBreak && <p>この期間に該当する予定はありません。</p>}
             </div>
             <div className={styles.weather}>予定の変更や雨天中止は
                 <a href="https://www.instagram.com/hinode_run/" target="_blank" rel="noopener noreferrer">Instagram</a>または
