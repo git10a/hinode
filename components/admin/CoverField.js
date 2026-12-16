@@ -69,6 +69,7 @@ export default function CoverField({ title, input, cover, thumbnail, onChange, b
         }
     }
 
+    const autoLabel = cover.auto && BACKGROUNDS.find(item => item.photo === cover.photo)?.label;
     const custom = input.photo?.startsWith('/media/') ? input.photo : thumbnail?.cover?.photo || thumbnail?.url;
     return (
         <div className={styles.coverEditor}>
@@ -88,8 +89,8 @@ export default function CoverField({ title, input, cover, thumbnail, onChange, b
                 <label className={styles.field}>
                     <span className={styles.label}>背景写真</span>
                     <select className={styles.input} value={input.photo || ''} disabled={busy}
-                        onChange={e => onChange({ photo: e.target.value, position: undefined })}>
-                        <option value="">タイトルから自動選択</option>
+                        onChange={e => onChange({ photo: e.target.value, position: undefined, savedPhoto: undefined })}>
+                        <option value="">タイトルから自動選択{autoLabel && '（' + autoLabel + '）'}</option>
                         {custom?.startsWith('/media/') && <option value={custom}>アップロードした写真</option>}
                         {BACKGROUNDS.map(item => <option key={item.photo} value={item.photo}>{item.label}</option>)}
                     </select>

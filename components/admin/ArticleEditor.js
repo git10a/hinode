@@ -100,13 +100,13 @@ async function requestRevalidate(id) {
     }
 }
 
-export default function ArticleEditor({ article = null }) {
+export default function ArticleEditor({ article = null, recentPhotos }) {
     const isNew = !article;
     const router = useRouter();
     const [values, setValues] = useState({ ...EMPTY_ARTICLE, ...article });
     const [coverInput, setCoverInput] = useState(() => initialCover(article));
     const [coverUploading, setCoverUploading] = useState(false);
-    const cover = useMemo(() => coverSettings(values.title, coverInput), [values.title, coverInput]);
+    const cover = useMemo(() => coverSettings(values.title, coverInput, recentPhotos), [values.title, coverInput, recentPhotos]);
     const [saved, setSaved] = useState(article);
     const [bumpRevisedAt, setBumpRevisedAt] = useState(true);
     const [notice, setNotice] = useState(null); // { type: 'ok' | 'error', text }

@@ -1,3 +1,4 @@
+import { recentCoverPhotos } from '@/lib/cms/articles';
 import Link from 'next/link';
 import AdminShell from '@/components/admin/AdminShell';
 import ArticleEditor from '@/components/admin/ArticleEditor';
@@ -16,7 +17,7 @@ export default async function NewArticlePage() {
             hasDatabase={Boolean(db)}
             actions={<Link href="/admin" className={styles.textButton}>← 記事の一覧</Link>}
         >
-            <ArticleEditor />
+            <ArticleEditor recentPhotos={await recentCoverPhotos(db)} />
         </AdminShell>
     );
 }
