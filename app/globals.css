@@ -387,3 +387,12 @@ p {
 @media (max-width: 520px) {
     .hn-location h1, .hn-narrow h1:has(> span) { font-size: clamp(21px, 6.55vw, 30px); }
 }
+
+.hn-arrival ol { list-style: decimal; padding-left: 1.35em; color: #464f49; line-height: 1.85; font-size: 15px; }
+.hn-arrival li { padding-left: 5px; margin: 8px 0; }
+.hn-arrival li::marker { font-family: var(--font-en); color: #ad501e; font-weight: 600; }
+.hn-clock { margin: 0 auto; width: min(100%, 360px); scroll-margin-top: 96px; }
+.hn-clock img { width: 100%; height: auto; display: block; border-radius: 16px; }
+.hn-clock figcaption { font-size: 12px; line-height: 1.65; margin-top: 10px; color: #505952; }
+.hn-clock a { text-decoration: underline; text-underline-offset: 3px; }
+.hn-guide p + p { margin-top: 12px; }

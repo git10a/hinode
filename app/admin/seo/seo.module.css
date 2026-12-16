@@ -1,0 +1,25 @@
+.panel { font-size: .9rem; }
+.bar, .filters, .search { display:flex; gap: .65rem; align-items:center; flex-wrap:wrap; }
+.bar { justify-content:space-between; font-weight:600; margin-bottom:.75rem; }
+.bar select, .search input { padding:.65rem .8rem; font:inherit; border:1px solid var(--hn-line); color:inherit; background:white; max-width:100%; }
+.search input { width:20rem; }
+.dates, .note, .search, .metrics, .history small { font-size:.8rem; color:var(--hn-muted); line-height:1.75; }
+.metrics { display:grid; grid-template-columns: repeat(4,1fr); gap:1rem; border-block:1px solid var(--hn-line); padding:1.35rem 0; margin:1rem 0 2rem; }
+.metrics strong { display:block; font:550 clamp(1.65rem,3vw,2.5rem)/1.45 var(--font-en); color:var(--hn-ink); }
+.filters button { font:inherit; color:var(--hn-muted); padding:.6rem .75rem; border:0; background:var(--hn-surface); cursor:pointer; }
+.filters button[aria-pressed=true] { background:var(--hn-ink); color:white; }
+.history { margin-bottom:2rem; max-height:19rem; overflow:auto; }
+.history summary { cursor:pointer; font-weight:600; }
+.history article { max-width:55rem; padding:1rem 0; }
+.history h3 { margin:.45rem 0; font-size:1rem; line-height:1.65; }
+.history p { font-size:.88rem; margin:.2rem 0; line-height:1.75; }
+.history a, .name span a { text-decoration:underline; }
+.search, .note { margin:1rem 0; }
+.name { min-width:14rem; overflow-wrap:anywhere; }
+.advice { min-width:10rem; line-height:1.6; }
+@media(max-width:680px) {
+    .metrics { grid-template-columns:1fr 1fr; }
+    .filters { gap:.4rem; font-size:.81rem; }
+    .name { min-width:9.25rem; }
+    .panel table td, .panel table th { padding:.8rem .55rem; }
+}

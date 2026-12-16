@@ -30,7 +30,10 @@ export default function HomeContent({ events, now }) {
                         <h2>初めての方へ</h2>
                         <p>走れる服装で、スタートの5分前に集合場所へ。</p>
                     </div>
-                    <Link href="/first-run">当日の流れを見る <Arrow size={19} /></Link>
+                    <div>
+                        <Link href="/cities/tokyo">東京の朝ラン4会場を比べる <Arrow size={19} /></Link>
+                        <Link href="/first-run">初参加の流れを見る <Arrow size={19} /></Link>
+                    </div>
                 </div>
             </section>
         </>

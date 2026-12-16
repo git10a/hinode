@@ -1,5 +1,7 @@
 import { fail, json, readJson, requireAdminRequest } from '@/lib/cms/http';
-import { fetchArticleReport, fetchQueryStats, fetchSearchConsoleReport } from '@/lib/searchConsole';
+import { buildSeoReport, listReviews, validReview } from '@/lib/cms/seo';
+import { fetchOrganicJourney } from '@/lib/googleAnalytics';
+import { fetchSearchComparison, fetchArticleReport, fetchQueryStats, fetchSearchConsoleReport } from '@/lib/searchConsole';
 import { getDatabase } from '@/lib/cloudflareEnv';
 import { listArticlesForAdmin } from '@/lib/cms/articles';
 
@@ -15,6 +17,25 @@ export async function POST(request) {
     const options = { days, siteUrl: 'sc-domain:hinode-run.com' };
     try {
         switch (input.report) {
+            case 'review': {
+                const db = await getDatabase();
+                if (!db) return fail(503, '記録先がありません。');
+                const note = input.note;
+                if (!validReview(note)) return fail(400, '改善記録の項目を確認してください。');
+                const created = new Date().toISOString();
+                await db.prepare('INSERT INTO seo_reviews (created, path, status, evidence, action, followup) VALUES (?, ?, ?, ?, ?, ?)')
+                    .bind(created, note.path, note.status, note.evidence, note.action, note.followup).run();
+                return json({ ok: true, created });
+            }
+            case 'growth': {
+                const db = await getDatabase();
+                const [search, articles, history] = await Promise.all([
+                    fetchSearchComparison(options), db ? listArticlesForAdmin(db) : [], db ? listReviews(db) : [],
+                ]);
+                const { startDate, endDate } = search.current;
+                const journey = await fetchOrganicJourney({ startDate, endDate }).catch(() => null);
+                return json({ ...buildSeoReport(search, articles, journey), history });
+            }
             case 'queries':
                 return json(await fetchQueryStats(options));
             case 'overview':

@@ -4,7 +4,7 @@ import { Arrow } from '../../components/Marks';
 import { Questions } from '../../components/Questions';
 
 export const metadata = sharePage('/first-run', {
-    title: '初めての朝ラン｜ひとりで参加する日の流れ・持ち物｜HINODE',
+    title: 'ランニングサークルにひとりで初参加する方へ｜朝ランの流れ・持ち物｜HINODE',
     description: 'HINODEは予約不要・参加無料。初めての朝ランの準備から、当日の合流方法、走るペースや荷物について。',
 }, { title: '初めての朝ラン｜持ち物と当日の流れ｜HINODE' });
 
@@ -19,12 +19,16 @@ export default function FirstRun() {
                     <p><Link href="/cities/tokyo">東京の4会場</Link>と<Link href="/locations/otakanomori">千葉の流山おおたかの森</Link>から選べます。迷ったら、短い距離から走れる日曜の<Link href="/locations/yoyogi">代々木公園</Link>がおすすめです。</p>
                 </section>
                 <section>
+                    <h2>持ち物は身軽に</h2>
+                    <p>走りやすい服と靴で、飲み物と帰りの交通費を持ってお越しください。着替えや仕事用のバッグは先にロッカーへ。<Link href="/blog/66n7fgwfkoz">原宿駅周辺</Link>や<Link href="/blog/komazawa-lockers">駒沢公園周辺</Link>の預け先もまとめています。</p>
+                </section>
+                <section>
                     <h2>スタートの5分前に集合</h2>
-                    <p>走れる服装で、直接集合場所へお越しください。輪に入りづらいときは「HINODEですか？ 今日が初めてです」と声をかけてください。</p>
+                    <p>代々木公園なら、<Link href="/locations/yoyogi#meeting-photo">写真の時計塔</Link>の下が目印です。輪に入りづらいときは「HINODEですか？ 今日が初めてです」と声をかけてください。</p>
                 </section>
                 <section>
                     <h2>会話できる速さで走る</h2>
-                    <p>1kmあたり6〜7分台が目安です。途中で歩いたり、早めに切り上げたりしても大丈夫。走ったあとは自由解散です。</p>
+                    <p>1kmあたり6〜7分台が目安です。途中で歩いたり、早めに切り上げたりしても大丈夫。走ったあとは自由解散です。時間のある人でカフェに寄ることもあります。また走りたくなったら、次も予約なしでどうぞ。</p>
                 </section>
                 <Link className="hn-button" href="/schedule">開催日程を見る <Arrow size={19} /></Link>
             </div>

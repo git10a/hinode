@@ -20,6 +20,7 @@ export default async function AdminHomePage() {
             actions={(
                 <>
                     <LogoutButton />
+                    <Link href="/admin/seo" className={styles.secondaryButton}>検索と参加の分析</Link>
                     <Link href="/admin/articles/new" className={styles.primaryButton}>新しい記事を書く</Link>
                 </>
             )}

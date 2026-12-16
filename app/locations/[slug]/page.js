@@ -50,9 +50,27 @@ export default async function LocationPage({ params, searchParams }) {
                             Google マップで開く <Arrow direction="out" size={19} />
                         </a>
                     </div>
-                    <p>{guide.access}</p>
+                    {venue.id === 'yoyogi' ? (
+                        <div className="hn-arrival">
+                            <h2>原宿駅から時計塔まで</h2>
+                            <ol>
+                                <li>JR原宿駅の表参道改札を出て、西口へ。</li>
+                                <li>神宮橋のそばにある明治神宮の鳥居を目印に、鳥居をくぐらず左の道を進みます。</li>
+                                <li>代々木公園の原宿門前で、丸い植え込みの時計塔を探してください。園内に入る手前で集合します。</li>
+                            </ol>
+                        </div>
+                    ) : <p>{guide.access}</p>}
                 </div>
-                <Image src={venue.image} alt={venue.place + '周辺の風景'} width={660} height={600} unoptimized />
+                {venue.id === 'yoyogi' ? (
+                    <figure className="hn-clock" id="meeting-photo">
+                        <Image src="/assets/yoyogi-clock.webp" alt="代々木公園の原宿門前。丸い植え込みの中央に立つ時計塔" width={800} height={1067} unoptimized />
+                        <figcaption>
+                            原宿門前の時計塔（2019年4月撮影）<br />
+                            <a href="https://commons.wikimedia.org/wiki/File:Tokei_Tower_in_Yoyogi_Park,_April_2019.jpg">Theodore Xu</a>
+                            {' · '}<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>（縮小・WebP変換）
+                        </figcaption>
+                    </figure>
+                ) : <Image src={venue.image} alt={venue.place + '周辺の風景'} width={660} height={600} unoptimized />}
             </div>
             <section className="hn-note hn-guide">
                 <h2>{venue.day}のコースと所要時間</h2>
