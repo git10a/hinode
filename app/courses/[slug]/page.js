@@ -1,3 +1,4 @@
+import RunningServices from '@/components/RunningServices';
 import { sharePage } from '@/lib/shareMetadata';
 import Image from 'next/image';
 import Link from '@/components/SiteLink';
@@ -152,6 +153,8 @@ export default async function CourseDetailPage({ params }) {
                     </div>
                 </div>
             </section>
+
+            <RunningServices course={course} />
 
             {related.length > 0 && (
                 <section className={styles.section}>

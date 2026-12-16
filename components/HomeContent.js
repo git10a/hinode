@@ -1,3 +1,4 @@
+import RunningServices from './RunningServices';
 import Image from 'next/image';
 import Link from './SiteLink';
 import { Arrow, Sunrise } from './Marks';
@@ -36,6 +37,7 @@ export default function HomeContent({ events, now }) {
                     </div>
                 </div>
             </section>
+            <RunningServices />
         </>
     );
 }
