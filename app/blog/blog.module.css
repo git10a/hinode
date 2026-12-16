@@ -6,7 +6,7 @@
 .pageTitle { font-size: clamp(38px, 4.8vw, 65px); font-weight: 400; line-height: 1.5; letter-spacing: .05em; margin: 0; }
 .subtitle { font-size: 15px; line-height: 2.1; color: var(--hn-muted); margin: 0 0 10px; max-width: 360px; }
 .featured { display: grid; grid-template-columns: 1.3fr 1fr; gap: 50px; align-items: center; color: inherit; }
-.featuredThumb { position: relative; width: 100%; aspect-ratio: 1.65; background: var(--hn-surface); overflow: hidden; }
+.featuredThumb { position: relative; width: 100%; aspect-ratio: 1200 / 630; background: var(--hn-surface); overflow: hidden; }
 .featuredImage { object-fit: contain; }
 .featuredBody { min-width: 0; }
 .featuredLabel { display: block; color: var(--hn-sun); font-size: 11px; margin-bottom: 20px; letter-spacing: .1em; }
@@ -34,7 +34,7 @@
 .empty { font-size: 16px; padding: 50px 0; color: var(--hn-muted); }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 50px 32px; }
 .card { display: flex; flex-direction: column; min-width: 0; color: inherit; }
-.thumbnailWrapper { position: relative; width: 100%; aspect-ratio: 1.6; overflow: hidden; background: var(--hn-surface); margin-bottom: 23px; }
+.thumbnailWrapper { position: relative; width: 100%; aspect-ratio: 1200 / 630; overflow: hidden; background: var(--hn-surface); margin-bottom: 23px; }
 .thumbnail { object-fit: contain; }
 .content { min-width: 0; }
 .date { display: block; color: var(--hn-muted); font-family: var(--font-en); font-size: 11px; letter-spacing: .1em; margin-bottom: 13px; }

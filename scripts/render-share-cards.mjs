@@ -43,9 +43,6 @@ const cards = {
     'courses/sumidagawa-terrace': ['隅田川テラス'],
     'courses/tamagawa-futakotamagawa': ['多摩川・二子玉川'],
     'courses/arakawa': ['荒川・赤羽'],
-    'blog/winter-morning-run': ['冬の朝、何時から明るい？', 'Kokyo.jpg', 57],
-    'blog/komazawa-lockers': ['駒沢公園のロッカーとシャワー', 'komazawa.jpg', 76],
-    'blog/otakanomori-run': ['流山おおたかの森を走る', 'event-run-otakanomori.jpg', 45],
 };
 const position = { kokyo: 62, meguro: 60, yoyogi: 50, komazawa: 73, otakanomori: 46 };
 for (const run of REGULAR_RUNS) {
@@ -92,7 +89,7 @@ try {
                 scene.style.objectPosition = '50% ' + y + '%';
                 await scene.decode();
             }
-            document.body.className = [theme, ['cities/kyoto','locations/otakanomori','cities/chiba','blog/otakanomori-run'].includes(id) ? 'sky' : '', photo ? '' : 'art', guide ? 'guide' : ''].join(' ');
+            document.body.className = [theme, ['cities/kyoto','locations/otakanomori','cities/chiba'].includes(id) ? 'sky' : '', photo ? '' : 'art', guide ? 'guide' : ''].join(' ');
             const h = document.querySelector('h1');
             h.textContent = copy;
             h.style.textIndent = /[。？]$/.test(copy) ? '.5em' : '0';

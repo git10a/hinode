@@ -14,6 +14,8 @@ import {
 } from '@/lib/cms/editing';
 import { renderMarkupToHtml } from '@/lib/cms/markup';
 import styles from './admin.module.css';
+import CoverField, { saveCover } from './CoverField';
+import { initialCover, coverSettings } from '@/lib/cms/cover';
 import { uploadImage } from './uploadImage';
 
 const EMPTY_ARTICLE = {
@@ -102,6 +104,9 @@ export default function ArticleEditor({ article = null }) {
     const isNew = !article;
     const router = useRouter();
     const [values, setValues] = useState({ ...EMPTY_ARTICLE, ...article });
+    const [coverInput, setCoverInput] = useState(() => initialCover(article));
+    const [coverUploading, setCoverUploading] = useState(false);
+    const cover = useMemo(() => coverSettings(values.title, coverInput), [values.title, coverInput]);
     const [saved, setSaved] = useState(article);
     const [bumpRevisedAt, setBumpRevisedAt] = useState(true);
     const [notice, setNotice] = useState(null); // { type: 'ok' | 'error', text }
@@ -114,7 +119,7 @@ export default function ArticleEditor({ article = null }) {
 
     const isHtml = values.bodyFormat === 'html';
     const isPublished = saved?.status === 'published';
-    const issues = useMemo(() => checkArticle(values), [values]);
+    const issues = useMemo(() => checkArticle({ ...values, thumbnail: { url: cover.photo } }), [values, cover]);
     const previewHtml = useMemo(
         () => (isHtml ? values.body : renderMarkupToHtml(values.body)),
         [isHtml, values.body]
@@ -184,13 +189,15 @@ export default function ArticleEditor({ article = null }) {
     }
 
     async function save(status) {
+        if (saving || coverUploading || uploading || (status === 'published' && hasBlockingIssue(issues))) return;
         setSaving(true);
         setNotice(null);
         try {
+            const thumbnail = await saveCover(cover, values.thumbnail);
             const response = await fetch('/api/cms/articles', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...values, status, isNew: isNew && !saved, bumpRevisedAt }),
+                body: JSON.stringify({ ...values, thumbnail, status, isNew: isNew && !saved, bumpRevisedAt }),
             });
             const result = await response.json().catch(() => ({}));
             if (!response.ok) {
@@ -220,8 +227,9 @@ export default function ArticleEditor({ article = null }) {
                     : '非公開に戻しました。サイトから消えるまで最大15分かかります。';
             }
             setNotice({ type: 'ok', text });
-        } catch {
-            setNotice({ type: 'error', text: '通信に失敗しました。もう一度お試しください。' });
+        } catch (error) {
+            const text = error.name === 'EncodingError' ? '背景を読み込めません。写真を選び直してください。' : error.message;
+            setNotice({ type: 'error', text: text || '保存できませんでした。もう一度お試しください。' });
         }
         setSaving(false);
     }
@@ -264,7 +272,7 @@ export default function ArticleEditor({ article = null }) {
     ];
 
     return (
-        <div className={styles.editor} onKeyDown={handleKeyDown}>
+        <div className={styles.editor} onKeyDown={handleKeyDown} inert={saving}>
             <div className={styles.actionBar}>
                 <span className={isPublished ? styles.badgePublished : styles.badgeDraft}>
                     {isPublished ? '公開中' : '下書き'}
@@ -281,17 +289,17 @@ export default function ArticleEditor({ article = null }) {
                             公開ページ ↗
                         </a>
                     )}
-                    <button type="button" className={styles.secondaryButton} onClick={() => save('draft')} disabled={saving}>
+                    <button type="button" className={styles.secondaryButton} onClick={() => save('draft')} disabled={saving || uploading || coverUploading}>
                         {isPublished ? '非公開に戻す' : '下書き保存'}
                     </button>
                     <button
                         type="button"
                         className={styles.primaryButton}
                         onClick={() => save('published')}
-                        disabled={saving || blocked}
+                        disabled={saving || blocked || uploading || coverUploading}
                         title={blocked ? '必須項目が足りません（下の体裁チェックを確認）' : undefined}
                     >
-                        {isPublished ? '更新して公開' : '公開する'}
+                        {saving ? '保存中…' : isPublished ? '更新して公開' : '公開する'}
                     </button>
                 </div>
             </div>
@@ -337,12 +345,18 @@ export default function ArticleEditor({ article = null }) {
                     <textarea className={styles.textarea} rows={3} value={values.description} onChange={(event) => set('description', event.target.value)} />
                 </label>
 
-                <ImageField
-                    label="サムネイル"
-                    hint="記事の先頭・一覧・SNSのカードに使います。横長（1200×630前後）がきれいに出ます。"
-                    image={values.thumbnail}
-                    onChange={(image) => set('thumbnail', image)}
-                    onError={(text) => setNotice({ type: 'error', text })}
+                <CoverField
+                    title={values.title}
+                    input={coverInput}
+                    cover={cover}
+                    thumbnail={values.thumbnail}
+                    busy={coverUploading}
+                    setBusy={setCoverUploading}
+                    onChange={change => {
+                        setCoverInput(current => ({ ...current, ...change }));
+                        setDirty(true);
+                    }}
+                    onError={text => setNotice({ type: 'error', text })}
                 />
             </section>
 
@@ -452,7 +466,7 @@ export default function ArticleEditor({ article = null }) {
                 </label>
                 <ImageField
                     label="SNSで表示する画像（OGP）"
-                    hint="空欄ならサムネイルを使います。"
+                    hint="通常は自動生成したサムネイルが使われます。SNSだけ別画像にするときに設定してください。"
                     image={values.ogImage}
                     onChange={(image) => set('ogImage', image)}
                     onError={(text) => setNotice({ type: 'error', text })}

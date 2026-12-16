@@ -30,7 +30,7 @@ test('CMSの専用画像を最優先にし、サムネイルの更新と画像�
     const post = { id: 'winter-morning-run', thumbnail: { url: '/assets/Kokyo.jpg' } };
     const original = articleShareImage(post);
     assert.ok(existsSync('public' + original.url));
-    assert.match(original.url, /winter-morning-run.jpg$/);
+    assert.deepEqual(original, post.thumbnail);
     post.thumbnail = { url: '/media/articles/next.jpg', width: 1600, height: 900 };
     assert.deepEqual(articleShareImage(post), post.thumbnail);
     post.ogImage = { url: 'https://images.microcms-assets.io/og.jpg' };

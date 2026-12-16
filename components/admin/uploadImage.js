@@ -40,6 +40,11 @@ export async function uploadImage(file, { purpose = 'body' } = {}) {
         ? file
         : await resizeImage(file, isCover ? COVER_IMAGE_MAX : BODY_IMAGE_MAX, isCover ? 'image/jpeg' : 'image/webp');
 
+    return uploadPreparedImage(prepared);
+}
+
+// 生成済みのカバーは再圧縮しない。
+export async function uploadPreparedImage(prepared) {
     const formData = new FormData();
     formData.append('file', prepared);
     const response = await fetch('/api/cms/upload', { method: 'POST', body: formData });

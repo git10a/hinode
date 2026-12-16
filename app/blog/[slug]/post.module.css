@@ -86,8 +86,6 @@
 
 .thumbnail {
     width: 100%;
-    max-height: min(52vh, 460px);
-    object-fit: cover;
     height: auto;
     display: block;
 }
@@ -408,7 +406,7 @@
 .relatedThumb {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1200 / 630;
     background: var(--hn-surface);
     border-radius: 0;
     overflow: hidden;

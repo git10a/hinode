@@ -531,3 +531,40 @@ details.section[open] > .sectionTitle {
         margin-left: 0;
     }
 }
+
+.coverEditor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: 1.5rem;
+    margin: 1.8rem 0 0.6rem;
+    align-items: start;
+}
+
+.coverPreview {
+    aspect-ratio: 1200 / 630;
+    display: grid;
+    place-items: center;
+    margin: 0.5rem 0;
+    background: var(--hn-surface);
+    color: var(--hn-muted);
+    text-align: center;
+    font-size: 0.83rem;
+}
+
+.coverPreview img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.coverPosition {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    accent-color: var(--hn-ink);
+}
+
+@media (max-width: 820px) {
+    .coverEditor { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+}
