@@ -1,7 +1,8 @@
-export const metadata = {
+import { sharePage } from '@/lib/shareMetadata';
+export const metadata = sharePage('/privacy', {
     title: 'プライバシーポリシー | HINODE',
     description: 'HINODEのプライバシーポリシー。ウェブサイトとコミュニティ活動における情報の取り扱いについて説明しています。',
-};
+});
 
 export default function Privacy() {
     return (

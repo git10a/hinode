@@ -1,11 +1,12 @@
+import { sharePage } from '@/lib/shareMetadata';
 import Image from 'next/image';
 import Link from '@/components/SiteLink';
 import { Arrow } from '../../components/Marks';
 
-export const metadata = {
+export const metadata = sharePage('/about', {
     title: 'HINODEとは｜東京・千葉の朝ランコミュニティ',
     description: '2025年11月に始まった朝ランコミュニティ、HINODE。朝の時間を一緒に走る仲間が集まっています。',
-};
+});
 
 export default function About() {
     return (

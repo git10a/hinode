@@ -1,9 +1,10 @@
+import { sharePage } from '@/lib/shareMetadata';
 import Image from 'next/image';
 import Link from '@/components/SiteLink';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
 import COURSE_GUIDES, { getCourseGuide, getRelatedCourses } from '@/lib/courseGuides';
-import { DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from '@/lib/site';
+import { absoluteUrl } from '@/lib/site';
 import { createBreadcrumbJsonLd, createFaqJsonLd } from '@/lib/structuredData';
 import styles from '../courses.module.css';
 
@@ -15,23 +16,12 @@ export async function generateMetadata({ params }) {
     const course = getCourseGuide((await params).slug);
     if (!course) return {};
 
-    const url = absoluteUrl(`/courses/${course.slug}`);
-    return {
+    const path = `/courses/${course.slug}`;
+    return sharePage(path, {
         title: `${course.seoTitle} | HINODE`,
         description: course.seoDescription,
-        alternates: {
-            canonical: url,
-        },
-        openGraph: {
-            title: course.seoTitle,
-            description: course.seoDescription,
-            url,
-            siteName: SITE_NAME,
-            locale: 'ja_JP',
-            type: 'article',
-            images: [course.image || DEFAULT_OG_IMAGE],
-        },
-    };
+        alternates: { canonical: absoluteUrl(path) },
+    }, { type: 'article', title: course.seoTitle });
 }
 
 function createJsonLd(course) {

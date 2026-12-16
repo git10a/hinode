@@ -1,11 +1,12 @@
+import { sharePage } from '@/lib/shareMetadata';
 import Link from '@/components/SiteLink';
 import { Arrow } from '../../components/Marks';
 import { Questions } from '../../components/Questions';
 
-export const metadata = {
+export const metadata = sharePage('/first-run', {
     title: '初めての朝ラン｜ひとりで参加する日の流れ・持ち物｜HINODE',
     description: 'HINODEは予約不要・参加無料。初めての朝ランの準備から、当日の合流方法、走るペースや荷物について。',
-};
+}, { title: '初めての朝ラン｜持ち物と当日の流れ｜HINODE' });
 
 export default function FirstRun() {
     return (

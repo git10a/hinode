@@ -1,29 +1,15 @@
+import { sharePage } from '@/lib/shareMetadata';
+import { SITE_URL } from '@/lib/site';
 import Link from '@/components/SiteLink';
 import { Arrow } from '../../components/Marks';
 
-const SITE_URL = 'https://hinode-run.com';
-export const metadata = {
+export const metadata = sharePage('/for-organizers', {
     title: '地域・企業との取り組み｜HINODE',
     description: 'HINODEの拠点導入、地域ラン企画、ランニングイベント、Web制作についてご相談いただけます。',
     alternates: {
         canonical: `${SITE_URL}/for-organizers`,
     },
-    openGraph: {
-        title: '地域・企業との取り組み｜HINODE',
-        description: 'HINODEの拠点導入、地域ラン企画、ランニングイベント、Web制作についてご相談いただけます。',
-        url: `${SITE_URL}/for-organizers`,
-        siteName: 'HINODE',
-        locale: 'ja_JP',
-        type: 'website',
-        images: ['/assets/ogp-home.jpg'],
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: '地域・企業との取り組み｜HINODE',
-        description: 'HINODEの拠点導入、地域ラン企画、ランニングイベント、Web制作についてご相談いただけます。',
-        images: ['/assets/ogp-home.jpg'],
-    },
-};
+});
 
 const SUPPORT_ITEMS = [
     {

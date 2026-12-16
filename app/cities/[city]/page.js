@@ -1,3 +1,4 @@
+import { sharePage } from '@/lib/shareMetadata';
 import { VENUE_GUIDES } from '@/lib/venueGuides';
 import { COMMUNITY_STATS as stats } from '@/lib/stats';
 import Image from 'next/image';
@@ -12,11 +13,15 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
     const city = getCity((await params).city);
-    if (city?.slug === 'tokyo') return {
+    if (!city) return {};
+    const metadata = city.slug === 'tokyo' ? {
         title: '東京の朝ランコミュニティ｜無料で参加できる4つのグループラン｜HINODE',
         description: '東京で一緒に走る仲間を探している方へ。皇居・目黒川・代々木公園・駒沢公園の朝ランを曜日、距離、集合場所から選べます。予約不要で、ひとりでも参加できます。',
+    } : {
+        title: `HINODE ${city.label}｜${city.name}の朝ランコミュニティ${city.paused ? "（休止中）" : ""}`,
+        description: city.description,
     };
-    return city ? { title: `HINODE ${city.label}｜${city.name}の朝ランコミュニティ${city.paused ? "（休止中）" : ""}`, description: city.description } : {};
+    return sharePage(`/cities/${city.slug}`, metadata);
 }
 
 export default async function CityPage({ params }) {

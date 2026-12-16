@@ -1,27 +1,13 @@
+import { sharePage } from '@/lib/shareMetadata';
 import Link from '@/components/SiteLink';
 import { PHOTOGRAPHY_POLICY, COMMUNITY_PRINCIPLES } from '@/lib/communityPolicy';
-import { CONTACT_EMAIL, DEFAULT_OG_IMAGE, SITE_NAME, absoluteUrl } from '@/lib/site';
+import { CONTACT_EMAIL } from '@/lib/site';
 import styles from './rules.module.css';
 
-export const metadata = {
+export const metadata = sharePage('/rules', {
     title: '参加ルール｜HINODE',
     description: 'HINODEの参加ルール。安心して朝ランに参加するために大切にしていること、禁止事項、写真・動画の扱い、困ったときの連絡先をまとめています。',
-    openGraph: {
-        title: '参加ルール｜HINODE',
-        description: '安心して朝ランに参加するために、HINODEで大切にしていることと禁止事項をまとめています。',
-        url: absoluteUrl('/rules'),
-        siteName: SITE_NAME,
-        locale: 'ja_JP',
-        type: 'article',
-        images: [DEFAULT_OG_IMAGE],
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: '参加ルール｜HINODE',
-        description: 'HINODEで安心して朝ランに参加するためのルールです。',
-        images: [DEFAULT_OG_IMAGE],
-    },
-};
+}, { type: 'article' });
 
 const CARE_ITEMS = [
     '他の参加者との適切な距離感を守ること',

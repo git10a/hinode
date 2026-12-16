@@ -1,3 +1,4 @@
+import { sharePage } from '@/lib/shareMetadata';
 import { Suspense } from 'react';
 import Link from '@/components/SiteLink';
 import RunList, { ScheduleList } from '../../components/RunList';
@@ -5,10 +6,10 @@ import { Arrow } from '../../components/Marks';
 import { getRunSchedule } from '../../lib/strava';
 import { upcomingRuns, runWeek } from '../../lib/runDates';
 
-export const metadata = {
+export const metadata = sharePage('/schedule', {
     title: '朝ランの開催日程｜東京・千葉｜HINODE',
     description: '代々木公園・駒沢公園・流山おおたかの森・皇居・目黒川の朝ラン日程。開始時刻、距離、集合場所を確認できます。',
-};
+}, { title: '次の朝ランを探す｜東京・千葉の開催日程｜HINODE' });
 export const dynamic = 'force-dynamic';
 
 export default async function Schedule() {

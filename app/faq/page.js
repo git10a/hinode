@@ -1,11 +1,12 @@
+import { sharePage } from '@/lib/shareMetadata';
 import Link from '@/components/SiteLink';
 import { Arrow } from '../../components/Marks';
 import { Questions } from '../../components/Questions';
 
-export const metadata = {
+export const metadata = sharePage('/faq', {
     title: 'よくある質問｜HINODE',
     description: '参加費、予約、雨天時のお知らせ、走るペース、荷物など、HINODEの朝ランに関する質問にお答えします。',
-};
+});
 
 export default function FAQ() {
     return (

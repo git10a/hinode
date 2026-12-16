@@ -1,27 +1,18 @@
+import { sharePage } from '@/lib/shareMetadata';
 import Link from '@/components/SiteLink';
 import JsonLd from '@/components/JsonLd';
 import COURSE_GUIDES from '@/lib/courseGuides';
-import { DEFAULT_OG_IMAGE, SITE_NAME, SITE_URL } from '@/lib/site';
+import { SITE_URL } from '@/lib/site';
 import styles from './courses.module.css';
 
-export const metadata = {
+export const metadata = sharePage('/courses', {
     title: '東京の朝ランコースガイド｜皇居・代々木公園・目黒川など10コース | HINODE',
     description:
         '東京の朝ランにおすすめのランニングコースを10コース紹介。皇居・代々木公園・目黒川・駒沢公園・神宮外苑など、距離・路面・ロッカー・日の出ポイントを朝ラン目線で解説します。',
     alternates: {
         canonical: `${SITE_URL}/courses`,
     },
-    openGraph: {
-        title: '東京の朝ランコースガイド | HINODE',
-        description:
-            '皇居・代々木公園・目黒川など、東京の朝ランにおすすめのコースを距離・設備・日の出ポイントつきで解説。',
-        url: `${SITE_URL}/courses`,
-        siteName: SITE_NAME,
-        locale: 'ja_JP',
-        type: 'website',
-        images: [DEFAULT_OG_IMAGE],
-    },
-};
+}, { title: '東京の朝ランコースガイド｜HINODE' });
 
 export default function CoursesPage() {
     const hinodeCourses = COURSE_GUIDES.filter((course) => course.hinode);

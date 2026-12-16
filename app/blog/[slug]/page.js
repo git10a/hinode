@@ -1,3 +1,4 @@
+import { articleShareImage, sharePage } from '@/lib/shareMetadata';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import JsonLd from '@/components/JsonLd';
@@ -7,7 +8,7 @@ import TableOfContents from '@/components/TableOfContents';
 import { formatPostDate, getPostDisplayDate, sortBlogPosts, buildBlogContent } from '@/lib/blogPosts';
 import { getRelatedBlogPosts } from '@/lib/blogTopics';
 import { getBlogPostById, getAllBlogPosts } from '@/lib/blogSource';
-import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, SITE_NAME, absoluteUrl } from '@/lib/site';
+import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, absoluteUrl } from '@/lib/site';
 import { createBreadcrumbJsonLd } from '@/lib/structuredData';
 import styles from './post.module.css';
 
@@ -32,42 +33,17 @@ export async function generateMetadata({ params }) {
         return { title: post.title, robots: { index: false, follow: false } };
     }
 
-    const url = absoluteUrl(`/blog/${slug}`);
-    const description = getPostDescription(post);
-    // CMS の記事は、検索結果用のタイトルとSNS用のタイトル・説明・画像を個別に指定できる。
-    // 指定が無ければ記事のタイトル・説明・サムネイルを使う（microCMS の記事は常にこちら）
-    const socialTitle = post.ogTitle || post.title;
-    const socialDescription = post.ogDescription || description;
-    const socialImage = post.ogImage || post.thumbnail;
-    const ogpImages = socialImage
-        ? [{
-            url: socialImage.url,
-            width: socialImage.width,
-            height: socialImage.height,
-        }]
-        : [DEFAULT_OG_IMAGE];
-
-    return {
+    const path = `/blog/${slug}`;
+    return sharePage(path, {
         title: `${post.seoTitle || post.title} | HINODE BLOG`,
-        description,
-        alternates: {
-            canonical: url,
-        },
-        openGraph: {
-            title: socialTitle,
-            description: socialDescription,
-            url,
-            siteName: SITE_NAME,
-            type: 'article',
-            images: ogpImages,
-        },
-        twitter: {
-            card: 'summary_large_image',
-            title: socialTitle,
-            description: socialDescription,
-            images: socialImage ? [socialImage.url] : [DEFAULT_OG_IMAGE],
-        },
-    };
+        description: getPostDescription(post),
+        alternates: { canonical: absoluteUrl(path) },
+    }, {
+        type: 'article',
+        title: post.ogTitle || post.title,
+        description: post.ogDescription,
+        image: articleShareImage(post),
+    });
 }
 
 export default async function BlogPost({ params }) {

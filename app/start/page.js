@@ -1,9 +1,10 @@
+import { sharePage } from '@/lib/shareMetadata';
 import StartForm from './StartForm';
 
-export const metadata = {
+export const metadata = sharePage('/start', {
     title: '自分の街でHINODEを始める｜HINODE',
     description: 'HINODEに参加したい、または自分の街でホストしたい方の募集ページです。',
-};
+});
 
 export default function StartPage() {
     return (

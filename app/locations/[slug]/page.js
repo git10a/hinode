@@ -1,3 +1,4 @@
+import { sharePage } from '@/lib/shareMetadata';
 import { VENUE_GUIDES, finishRange } from '@/lib/venueGuides';
 import Image from 'next/image';
 import Link from '@/components/SiteLink';
@@ -10,11 +11,15 @@ import { upcomingRuns, localParts, stravaUrl } from '../../../lib/runDates';
 export async function generateMetadata({ params }) {
     const run = getRegularRun((await params).slug);
     if (!run) return {};
-    return {
+    return sharePage(run.detailHref, {
         title: run.place + 'の朝ラン｜' + run.day + 'の集合場所・コース・参加方法｜HINODE',
         description: `${run.day}${run.timeRaw}、${run.meetingPlace}集合。${run.distance}を会話できるペースで走ります。参加無料・予約不要。駅からの行き方と荷物の預け先も紹介します。`,
         alternates: { canonical: run.detailHref },
-    };
+    }, {
+        title: `${run.place}の朝ラン｜毎週${run.dayTimeLabel}｜HINODE`,
+        description: `${run.meetingPlace}集合。会話できるペースで${run.distance}走ります。参加無料、予約不要。集合場所と次回の日程はこちら。`,
+        alt: `${run.place}の朝の風景｜HINODE`,
+    });
 }
 
 export default async function LocationPage({ params, searchParams }) {

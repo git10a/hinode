@@ -1,11 +1,12 @@
+import { sharePage } from '@/lib/shareMetadata';
 import Link from '@/components/SiteLink';
 import { Arrow } from '../../components/Marks';
 import { CITIES } from '../../lib/cities';
 
-export const metadata = {
+export const metadata = sharePage('/cities', {
     title: '開催エリア｜HINODE',
     description: '東京・千葉の朝ランの開催場所と参加方法。京都は現在休止中です。',
-};
+});
 
 export default function CitiesPage() {
     return (

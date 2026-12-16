@@ -1,3 +1,4 @@
+import { sharePage } from '@/lib/shareMetadata';
 import Link from '@/components/SiteLink';
 import Image from 'next/image';
 import { formatPostDate, getPostDisplayDate, sortBlogPosts } from '@/lib/blogPosts';
@@ -9,11 +10,11 @@ import styles from './blog.module.css';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = {
+export const metadata = sharePage('/blog', {
     alternates: { canonical: '/blog' },
     title: '東京・千葉の朝ランとランニングガイド | HINODE BLOG',
     description: '皇居・代々木公園・目黒川のコース、初心者の不安、ロッカーやシャワーなど、東京・千葉の朝ランに役立つ実体験ベースの記事をまとめています。',
-};
+});
 
 const BLOG_RESULTS_ID = 'blog-results';
 

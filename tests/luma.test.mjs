@@ -1,3 +1,4 @@
+import { DEFAULT_OG_IMAGE } from '../lib/site.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -63,7 +64,7 @@ test('unfolds iCal text, ignores alarm properties, and deduplicates occurrences'
     assert.equal(events.length, 1);
     assert.equal(events[0].title, '企画ラン, 朝の散歩');
     assert.equal(events[0].location, '新しい集合場所;受付前');
-    assert.equal(events[0].image, '/assets/ogp-home.jpg');
+    assert.equal(events[0].image, DEFAULT_OG_IMAGE);
 });
 
 test('distinguishes an empty schedule from invalid data or unavailable feeds', async (t) => {

@@ -1,3 +1,4 @@
+import { sharePage } from '@/lib/shareMetadata';
 import '@fontsource-variable/outfit';
 import RunAnalytics from '@/components/RunAnalytics';
 import Script from 'next/script';
@@ -5,7 +6,6 @@ import Footer from '@/components/Footer';
 import Header from '@/components/Header';
 import JsonLd from '@/components/JsonLd';
 import {
-    DEFAULT_OG_IMAGE,
     GA_MEASUREMENT_ID,
     ORGANIZATION_ID,
     SITE_NAME,
@@ -18,35 +18,23 @@ import './globals.css';
 const siteTitle = 'HINODE｜東京・千葉の朝ランコミュニティ';
 const siteDescription = '代々木公園・駒沢公園・流山おおたかの森・皇居・目黒川で、毎週ゆっくり走っています。参加無料、予約不要。開催日程と集合場所はこちら。';
 
-export const metadata = {
+export const metadata = sharePage('/', {
     title: siteTitle,
     description: siteDescription,
     metadataBase: new URL(SITE_URL),
     // './' はmetadataBase + 現在のルートパスに解決されるため、
-    // 個別に指定しないページにもページ自身のcanonical / og:urlが付く
+    // 個別に指定しないページにもページ自身のcanonicalが付く
     alternates: {
         canonical: './',
-    },
-    openGraph: {
-        title: siteTitle,
-        description: siteDescription,
-        url: './',
-        siteName: SITE_NAME,
-        locale: 'ja_JP',
-        type: 'website',
-        images: [DEFAULT_OG_IMAGE],
-    },
-    twitter: {
-        card: 'summary_large_image',
-        title: siteTitle,
-        description: siteDescription,
-        images: [DEFAULT_OG_IMAGE],
     },
     icons: {
         icon: '/favicon.png',
         apple: '/favicon.png',
     },
-};
+}, {
+    alt: '駒沢公園の朝焼け。HINODE「日の出とともに、走る。」',
+    description: '参加無料、予約不要。皇居、目黒川、代々木公園、駒沢公園、流山おおたかの森で、ひとりでも気軽に参加できる朝ランを開催しています。',
+});
 
 // 各ページの構造化データから @id で参照される、サイト全体の組織情報
 const ORGANIZATION_JSON_LD = {
