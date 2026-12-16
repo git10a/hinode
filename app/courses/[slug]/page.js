@@ -119,7 +119,7 @@ export default async function CourseDetailPage({ params }) {
                             </p>
                             <div className={styles.hinodeBoxLinks}>
                                 <Link href="/first-run" className={styles.primaryButton}>初めての方へ</Link>
-                                <Link href="/schedule" className={styles.secondaryButton}>開催日程を見る</Link>
+                                <Link href={course.hinode.detailHref} className={styles.secondaryButton}>次回の集合場所を見る</Link>
                             </div>
                             {course.image && (
                                 <div className={styles.mapImageWrapper}>

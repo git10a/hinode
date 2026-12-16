@@ -377,3 +377,13 @@ p {
     .hn-index h2 { font-size:18px; }
     .hn-index > a { gap:15px; padding:20px 0; }
 }
+
+.hn-guide { max-width: 46rem; }
+.hn-guide h2:not(:first-child) { margin-top: 32px; }
+.hn-guide .hn-options { margin-top: 12px; gap: 0 28px; }
+.hn-index p + p { color: var(--hn-muted); }
+.hn-about p a { text-decoration: underline; text-underline-offset: 4px; }
+.hn-page h1 > span { display: inline-block; }
+@media (max-width: 520px) {
+    .hn-location h1, .hn-narrow h1:has(> span) { font-size: clamp(21px, 6.55vw, 30px); }
+}

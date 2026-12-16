@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import useClock from './useClock';
 import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import Link from './SiteLink';
@@ -8,21 +8,6 @@ import { Arrow, Pin } from './Marks';
 import { runWeek, upcomingRuns, stravaUrl } from '../lib/runDates';
 import { REGULAR_RUNS } from '../lib/regularRuns';
 import styles from './RunList.module.css';
-
-function useClock(initialTime) {
-    const [time, setTime] = useState(initialTime);
-    useEffect(() => {
-        const tick = () => setTime(Date.now());
-        tick();
-        const timer = setInterval(tick, 30000);
-        document.addEventListener('visibilitychange', tick);
-        return () => {
-            clearInterval(timer);
-            document.removeEventListener('visibilitychange', tick);
-        };
-    }, []);
-    return time;
-}
 
 function RunRow({ run }) {
     const regular = Boolean(run.id);

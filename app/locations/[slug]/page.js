@@ -1,3 +1,4 @@
+import { VENUE_GUIDES, finishRange } from '@/lib/venueGuides';
 import Image from 'next/image';
 import Link from '@/components/SiteLink';
 import { notFound } from 'next/navigation';
@@ -10,8 +11,8 @@ export async function generateMetadata({ params }) {
     const run = getRegularRun((await params).slug);
     if (!run) return {};
     return {
-        title: run.name + 'の集合場所｜HINODE',
-        description: `${run.day}${run.timeRaw}、${run.meetingPlace}集合。${run.distance}を会話できるペースで走ります。`,
+        title: run.place + 'の朝ラン｜' + run.day + 'の集合場所・コース・参加方法｜HINODE',
+        description: `${run.day}${run.timeRaw}、${run.meetingPlace}集合。${run.distance}を会話できるペースで走ります。参加無料・予約不要。駅からの行き方と荷物の預け先も紹介します。`,
         alternates: { canonical: run.detailHref },
     };
 }
@@ -19,6 +20,7 @@ export async function generateMetadata({ params }) {
 export default async function LocationPage({ params, searchParams }) {
     const venue = getRegularRun((await params).slug);
     if (!venue) notFound();
+    const guide = VENUE_GUIDES[venue.id];
     const date = (await searchParams).date;
     const { events, now } = await getRunSchedule();
     const runs = upcomingRuns(now, events).filter((run) => run.id === venue.id);
@@ -28,7 +30,7 @@ export default async function LocationPage({ params, searchParams }) {
             <Link className="hn-back" href="/schedule"><Arrow direction="left" size={17} /> 開催日程</Link>
             <div className="hn-split hn-location">
                 <div>
-                    <h1>{venue.place}</h1>
+                    <h1>{venue.place}<span>の朝ラン</span></h1>
                     {run ? (
                         <>
                             <h2>{run.label}（{run.weekday}）{run.time} スタート</h2>
@@ -39,14 +41,24 @@ export default async function LocationPage({ params, searchParams }) {
                     )}
                     <div className="hn-meeting">
                         <strong><Pin />{venue.meetingPlace}</strong>
-                        <a className="hn-button" href={venue.mapHref} target="_blank" rel="noopener noreferrer">
+                        <a className="hn-button" data-hinode-event="meeting_map_open" href={venue.mapHref} target="_blank" rel="noopener noreferrer">
                             Google マップで開く <Arrow direction="out" size={19} />
                         </a>
                     </div>
-                    <p>{venue.note}<br />会話できるペースで、1kmあたり6〜7分台が目安です。</p>
+                    <p>{guide.access}</p>
                 </div>
                 <Image src={venue.image} alt={venue.place + '周辺の風景'} width={660} height={600} unoptimized />
             </div>
+            <section className="hn-note hn-guide">
+                <h2>{venue.day}のコースと所要時間</h2>
+                <p>{guide.route}</p>
+                <p>1kmあたり6〜7分台が目安です。{run?.time || venue.timeRaw}に出発すると、走り終えるのは{finishRange(run?.time || venue.timeRaw, guide.minutes)}ごろ。休憩や信号待ちで前後します。</p>
+                <h2>荷物と着替え</h2>
+                <p>{guide.baggage}</p>
+                <div className="hn-options">
+                    {guide.links.map(([href, label]) => <Link key={href} href={href}>{label} <Arrow size={16} /></Link>)}
+                </div>
+            </section>
             <div className="hn-note">
                 <h2>参加について</h2>
                 <p>予約不要・参加無料。<br />
@@ -55,7 +67,7 @@ export default async function LocationPage({ params, searchParams }) {
             </div>
             <div className="hn-options">
                 <Link href="/first-run">初めての方へ <Arrow size={17} /></Link>
-                <a href={stravaUrl(run || venue)} target="_blank" rel="noopener noreferrer">Stravaで参加表明（任意）<Arrow size={17} direction="out" /></a>
+                <a data-hinode-event="strava_join_click" href={stravaUrl(run || venue)} target="_blank" rel="noopener noreferrer">Stravaで参加表明（任意）<Arrow size={17} direction="out" /></a>
             </div>
         </div>
     );

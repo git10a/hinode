@@ -1,17 +1,18 @@
 import Link from '@/components/SiteLink';
 import Image from 'next/image';
 import { formatPostDate, getPostDisplayDate, sortBlogPosts } from '@/lib/blogPosts';
-import { BLOG_TOPICS } from '@/lib/blogTopics';
+import { BLOG_TOPICS, getBlogTopic, getPostsForTopic } from '@/lib/blogTopics';
 import { getPopularBlogPostIds } from '@/lib/googleAnalytics';
 import { getAllBlogPosts } from '@/lib/blogSource';
 import PostGrid from './PostGrid';
 import styles from './blog.module.css';
 
-export const revalidate = 900;
+export const dynamic = 'force-dynamic';
 
 export const metadata = {
-    title: '東京の朝ラン・ランニングガイド | HINODE BLOG',
-    description: '皇居・代々木公園・目黒川のコース、初心者の不安、ロッカーやシャワーなど、東京の朝ランに役立つ実体験ベースの記事をまとめています。',
+    alternates: { canonical: '/blog' },
+    title: '東京・千葉の朝ランとランニングガイド | HINODE BLOG',
+    description: '皇居・代々木公園・目黒川のコース、初心者の不安、ロッカーやシャワーなど、東京・千葉の朝ランに役立つ実体験ベースの記事をまとめています。',
 };
 
 const BLOG_RESULTS_ID = 'blog-results';
@@ -54,7 +55,9 @@ export default async function BlogPage({ searchParams }) {
     const featured = getFeaturedPost(posts, popularPostIds);
     const rawSearchQuery = typeof query?.q === 'string' ? query.q.trim() : '';
     const searchQuery = normalizeText(rawSearchQuery);
-    const filteredPosts = posts.filter((post) => !searchQuery || getPostSearchText(post).includes(searchQuery));
+    const activeTopic = getBlogTopic(query?.topic);
+    const pool = activeTopic ? getPostsForTopic(posts, activeTopic.slug) : posts;
+    const filteredPosts = pool.filter((post) => !searchQuery || getPostSearchText(post).includes(searchQuery));
 
     return (
         <div className={styles.page}>
@@ -103,6 +106,7 @@ export default async function BlogPage({ searchParams }) {
                         <label htmlFor="blog-search" className={styles.searchLabel}>
                             キーワード
                         </label>
+                        {activeTopic && <input type="hidden" name="topic" value={activeTopic.slug} />}
                         <input
                             id="blog-search"
                             name="q"
@@ -121,16 +125,18 @@ export default async function BlogPage({ searchParams }) {
                     </form>
                     <div className={styles.categoryList} aria-label="記事カテゴリ">
                         <Link
-                            href="/blog"
-                            className={`${styles.categoryChip} ${styles.categoryChipActive}`}
+                            aria-current={!activeTopic ? "page" : undefined}
+                            href="/blog#blog-results"
+                            className={`${styles.categoryChip} ${!activeTopic ? styles.categoryChipActive : ''}`}
                         >
                             すべて
                         </Link>
                         {BLOG_TOPICS.map((topic) => (
                             <Link
                                 key={topic.slug}
-                                href={`/blog/topics/${topic.slug}`}
-                                className={styles.categoryChip}
+                                href={`/blog?topic=${topic.slug}#blog-results`}
+                                aria-current={activeTopic === topic ? 'page' : undefined}
+                                className={`${styles.categoryChip} ${activeTopic === topic ? styles.categoryChipActive : ''}`}
                             >
                                 {topic.label}
                             </Link>

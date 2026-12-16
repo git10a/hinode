@@ -4,10 +4,16 @@
 //   npm run suggest -- "朝ラン 冬" "皇居ラン"   種を指定する
 //   npm run suggest -- --deep                 候補をもう一段広げる（時間がかかる）
 //   npm run suggest -- --json                 JSONで出す
+import { useCmsReport, cmsReport } from './cms-report.mjs';
 import { parseArgs } from 'node:util';
 import { SEED_KEYWORDS, classifySuggestions, collectSuggestions, getSeasonSeeds } from '../lib/keywordSuggest.js';
 import { fetchQueryStats } from '../lib/searchConsole.js';
 
+try {
+    process.loadEnvFile('.env.cms-production');
+} catch {
+    // 本番用の環境ファイルは任意
+}
 try {
     process.loadEnvFile('.env.local');
 } catch {
@@ -66,7 +72,7 @@ try {
     const days = Number(values.days);
     const [suggestions, queryStats] = await Promise.all([
         collectSuggestions(seeds, { deep: values.deep }),
-        fetchQueryStats({ days }).catch((error) => {
+        (useCmsReport() ? cmsReport({ report: 'queries', days }) : fetchQueryStats({ days })).catch((error) => {
             console.error(`Search Console を読めませんでした: ${error.message}`);
             return null;
         }),

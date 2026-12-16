@@ -4,9 +4,15 @@
 //   npm run gsc -- --days 90    期間を変える
 //   npm run gsc -- --min 30     表示回数の下限を変える（既定10）
 //   npm run gsc -- --json       JSONで出す
+import { useCmsReport, cmsReport } from './cms-report.mjs';
 import { parseArgs } from 'node:util';
 import { fetchSearchConsoleReport } from '../lib/searchConsole.js';
 
+try {
+    process.loadEnvFile('.env.cms-production');
+} catch {
+    // 本番用の環境ファイルは任意
+}
 try {
     process.loadEnvFile('.env.local');
 } catch {
@@ -62,11 +68,13 @@ ${pageRows.join('\n')}
 }
 
 try {
-    const report = await fetchSearchConsoleReport({
-        days: Number(values.days),
-        minImpressions: Number(values.min),
-        siteUrl: values.site,
-    });
+    const report = useCmsReport() && !values.site
+        ? await cmsReport({ report: 'overview', days: Number(values.days), min: Number(values.min) })
+        : await fetchSearchConsoleReport({
+            days: Number(values.days),
+            minImpressions: Number(values.min),
+            siteUrl: values.site,
+        });
     console.log(values.json ? JSON.stringify(report, null, 2) : renderReport(report));
 } catch (error) {
     console.error(error.message);

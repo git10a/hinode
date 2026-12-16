@@ -63,10 +63,15 @@ const nextConfig = {
     },
     async redirects() {
         return [
+            ...['courses', 'beginners', 'gear-and-facilities'].map(topic => ({
+                source: '/blog/topics/' + topic,
+                destination: '/blog?topic=' + topic + '#blog-results',
+                permanent: true,
+            })),
             {
                 source: '/running-community-tokyo',
-                destination: '/',
-                statusCode: 301,
+                destination: '/cities/tokyo',
+                permanent: true,
             },
             {
                 source: '/blog/ybshx0x8x',

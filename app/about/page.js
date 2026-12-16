@@ -14,7 +14,7 @@ export default function About() {
                 <div>
                     <h1>HINODEとは</h1>
                     <p>朝、起きて走ろうと思っても、ひとりだとつい二度寝してしまう。そんな日に、いつもの場所に誰かがいたら。</p>
-                    <p>HINODEは、2025年11月に始まった朝ランコミュニティです。東京と千葉の5か所で、毎週集まって走ります。</p>
+                    <p>HINODEは、2025年11月に始まった朝ランコミュニティです。<Link href="/cities/tokyo">東京の4か所</Link>と<Link href="/cities/chiba">千葉の流山おおたかの森</Link>で、毎週集まって走ります。</p>
                     <p>速さを競うことも、毎週通う約束もありません。話したい朝も、黙々と走りたい朝も、気軽に来てください。</p>
                     <Link href="/schedule" className="hn-button">開催日程を見る <Arrow size={19} /></Link>
                 </div>

@@ -9,7 +9,7 @@ export const metadata = {
     title: '朝ランの開催日程｜東京・千葉｜HINODE',
     description: '代々木公園・駒沢公園・流山おおたかの森・皇居・目黒川の朝ラン日程。開始時刻、距離、集合場所を確認できます。',
 };
-export const revalidate = 300;
+export const dynamic = 'force-dynamic';
 
 export default async function Schedule() {
     const { events, now } = await getRunSchedule();
@@ -30,6 +30,8 @@ export default async function Schedule() {
                 <ScheduleList events={events} initialTime={now} />
             </Suspense>
             <div className="hn-options">
+                <Link href="/cities/tokyo">東京の4会場を比べる <Arrow size={17} /></Link>
+                <Link href="/locations/otakanomori">流山おおたかの森 <Arrow size={17} /></Link>
                 <Link href="/first-run">初めての方へ <Arrow size={17} /></Link>
                 <a href="https://luma.com/hinode" target="_blank" rel="noopener noreferrer">Lumaで見る <Arrow direction="out" size={17} /></a>
             </div>

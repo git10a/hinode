@@ -1,4 +1,5 @@
 import '@fontsource-variable/outfit';
+import RunAnalytics from '@/components/RunAnalytics';
 import Script from 'next/script';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
@@ -85,6 +86,7 @@ export default function RootLayout({ children }) {
                         gtag('config', '${GA_MEASUREMENT_ID}');
                     `}
                 </Script>
+                <RunAnalytics />
             </body>
         </html>
     );

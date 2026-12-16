@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" role="img" aria-labelledby="heading">
+<title id="heading">皇居一周の坂道。竹橋から上り、半蔵門を過ぎると桜田門へ下る模式図</title>
+<rect width="720" height="250" rx="14" fill="#f5f3ed"/>
+<path d="M38 156 L148 152 Q222 90 295 78 L416 67 Q487 108 562 150 L682 156 V184 H38Z" fill="#e4e5d7"/>
+<g fill="none" stroke-width="5" stroke-linecap="round">
+<path d="M38 156L148 152 M562 150L682 156" stroke="#647c6f"/>
+<path d="M148 152 Q222 90 295 78 L416 67" stroke="#bb5937"/>
+<path d="M416 67 Q487 108 562 150" stroke="#425b57"/>
+</g>
+<g fill="#293d37" text-anchor="middle" font-family="sans-serif" font-size="22">
+<text x="59" y="215">桔梗門</text><text x="151" y="193">竹橋</text><text x="300" y="49">千鳥ヶ淵</text><text x="422" y="39">半蔵門</text><text x="557" y="193">桜田門</text><text x="659" y="215">桔梗門</text>
+<text x="174" y="83" fill="#a24121">上り</text><text x="541" y="83">下り</text>
+</g>
+</svg>

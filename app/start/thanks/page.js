@@ -1,7 +1,7 @@
 import Link from '@/components/SiteLink';
 import styles from '../start.module.css';
 
-export const metadata = { title: '送信しました｜HINODE' };
+export const metadata = { title: '送信しました｜HINODE', robots: { index: false, follow: false } };
 
 export default function StartThanksPage() {
     return (

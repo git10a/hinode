@@ -3,7 +3,7 @@ import { Arrow } from '../../components/Marks';
 import { Questions } from '../../components/Questions';
 
 export const metadata = {
-    title: '初めての方へ｜HINODEの朝ラン',
+    title: '初めての朝ラン｜ひとりで参加する日の流れ・持ち物｜HINODE',
     description: 'HINODEは予約不要・参加無料。初めての朝ランの準備から、当日の合流方法、走るペースや荷物について。',
 };
 
@@ -15,11 +15,11 @@ export default function FirstRun() {
             <div className="hn-steps">
                 <section>
                     <h2>行きやすい場所を選ぶ</h2>
-                    <p>迷ったら、短い距離から走れる日曜の<Link href="/locations/yoyogi">代々木公園</Link>がおすすめです。</p>
+                    <p><Link href="/cities/tokyo">東京の4会場</Link>と<Link href="/locations/otakanomori">千葉の流山おおたかの森</Link>から選べます。迷ったら、短い距離から走れる日曜の<Link href="/locations/yoyogi">代々木公園</Link>がおすすめです。</p>
                 </section>
                 <section>
                     <h2>スタートの5分前に集合</h2>
-                    <p>走れる服装で、直接集合場所へお越しください。</p>
+                    <p>走れる服装で、直接集合場所へお越しください。輪に入りづらいときは「HINODEですか？ 今日が初めてです」と声をかけてください。</p>
                 </section>
                 <section>
                     <h2>会話できる速さで走る</h2>

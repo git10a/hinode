@@ -1,4 +1,3 @@
-import { BLOG_TOPICS } from '@/lib/blogTopics';
 import { CITIES } from '@/lib/cities';
 import COURSE_GUIDES from '@/lib/courseGuides';
 import { getAllBlogPosts } from '@/lib/blogSource';
@@ -11,16 +10,16 @@ export const revalidate = 3600;
 
 const STATIC_PATHS = [
     { path: '/', lastModified: '2026-12-12' },
-    { path: '/about', lastModified: '2026-12-12' },
-    { path: '/blog', lastModified: '2026-12-12' },
+    { path: '/about', lastModified: '2026-12-16' },
+    { path: '/blog', lastModified: '2026-12-16' },
     { path: '/courses' },
     { path: '/faq' },
     { path: '/for-organizers', lastModified: '2026-12-12' },
-    { path: '/first-run', lastModified: '2026-12-12' },
+    { path: '/first-run', lastModified: '2026-12-16' },
     { path: '/press', lastModified: '2026-12-12' },
     { path: '/privacy' },
     { path: '/rules' },
-    { path: '/schedule', lastModified: '2026-12-12' },
+    { path: '/schedule', lastModified: '2026-12-16' },
     { path: '/contact', lastModified: '2026-12-12' },
     { path: '/cities', lastModified: '2026-12-12' },
     { path: '/start', lastModified: '2026-12-12' },
@@ -38,10 +37,9 @@ export default async function sitemap() {
 
     return [
         ...STATIC_PATHS.map(({ path, lastModified }) => entry(path, lastModified)),
-        ...CITIES.map((city) => entry(`/cities/${city.slug}`, '2026-12-12')),
-        ...REGULAR_RUNS.map((run) => entry(`/locations/${run.id}`, '2026-12-12')),
+        ...CITIES.map((city) => entry(`/cities/${city.slug}`, '2026-12-16')),
+        ...REGULAR_RUNS.map((run) => entry(`/locations/${run.id}`, '2026-12-16')),
         ...COURSE_GUIDES.map((course) => entry(`/courses/${course.slug}`)),
-        ...BLOG_TOPICS.map((topic) => entry(`/blog/topics/${topic.slug}`, '2026-07-13')),
         ...posts
             .filter((post) => post.id && post.publishedAt)
             .map((post) => entry(`/blog/${post.id}`, post.publicUpdatedAt || post.updatedAt || post.publishedAt)),

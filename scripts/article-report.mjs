@@ -6,6 +6,7 @@
 // 「狙うクエリ」は docs/article-targets.json に、記事IDごとに書いておく。
 // 記事のタイトルと公開日は CMS から取る（.env.cms-production か .env.local に CMS_BASE_URL と ADMIN_PASSWORD があるとき）。
 import { readFileSync } from 'node:fs';
+import { useCmsReport, cmsReport } from './cms-report.mjs';
 import { parseArgs } from 'node:util';
 import { fetchArticleReport } from '../lib/searchConsole.js';
 
@@ -96,11 +97,13 @@ ${silent.length ? silent.join('\n') : '（なし）'}
 }
 
 try {
-    const report = await fetchArticleReport({
-        days: Number(values.days),
-        targets: loadTargets(),
-        articles: await loadArticles(),
-    });
+    const report = useCmsReport()
+        ? await cmsReport({ report: 'articles', days: Number(values.days), targets: loadTargets() })
+        : await fetchArticleReport({
+            days: Number(values.days),
+            targets: loadTargets(),
+            articles: await loadArticles(),
+        });
     console.log(values.json ? JSON.stringify(report, null, 2) : renderReport(report));
 } catch (error) {
     console.error(error.message);
