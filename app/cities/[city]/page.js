@@ -61,13 +61,15 @@ export default async function CityPage({ params }) {
             )}
             {city.slug === 'tokyo' && (
                 <section className="hn-note hn-guide">
-                    <h2>ひとりでランニング仲間を見つけたい方へ</h2>
+                    <h2>ひとりで初参加するなら、どの会場？</h2>
                     <p>最初は日曜の代々木公園がおすすめです。1周は約2km。1kmを6〜7分台で走るので、15分ほどで一度スタート地点に戻ってきます。</p>
                     <p><Link href="/locations/yoyogi#meeting-photo">原宿門前の時計塔の写真</Link>を確認して、スタートの5分前に集合。「今日が初めてです」と声をかけてもらえたら、そこから一緒に走りましょう。</p>
+                    <h2>日曜に走るなら、代々木と駒沢のどちら？</h2>
+                    <p>原宿駅から歩いて、時計塔を起点に走るなら<Link href="/blog/xadpbz9u6">代々木公園の約2kmコース</Link>へ。途中で距離を確かめながら走りたい方には、距離表示のある<Link href="/locations/komazawa">駒沢公園のジョギングコース</Link>が向いています。</p>
                     <h2>何人くらいで走る？</h2>
                     <p>HINODE全体で、平日は{stats.weekdayAverage}、日曜は{stats.sundayAverage}。年代は{stats.ageRange}で、初参加の方とひとりで来る方を合わせると{stats.firstOrSoloRatio}です。いずれも運営による目安で、会場や日によって変わります。</p>
                     <h2>出勤前に走るなら</h2>
-                    <p>ぐるっと5km走りたい日は<Link href="/locations/kokyo">水曜の皇居</Link>へ。駅の近くで合流して約4km走るなら<Link href="/locations/meguro">木曜の目黒川</Link>へ。着替えと移動にかかる時間も見込んで選んでください。</p>
+                    <p><Link href="/locations/kokyo">水曜の皇居ラン</Link>は桔梗門から約5km。1kmを7分で走ると1周約35分です。<Link href="/locations/meguro">木曜の目黒川</Link>は中目黒駅のすぐそばから往復約4kmで、同じペースなら約28分。走り終えてすぐ電車に乗りたい日は目黒川が便利です。</p>
                     <p><Link href="/blog/4z58kl-91">皇居周辺で朝に荷物を預ける場所</Link>と<Link href="/blog/nn17elz-9f">中目黒駅のロッカーと川沿いの道順</Link>も紹介しています。</p>
                 </section>
             )}

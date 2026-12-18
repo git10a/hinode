@@ -1,3 +1,4 @@
+import { buildBlogContent, splitArticleLead } from '../lib/blogPosts.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { getBlogRunContext } from '../lib/blogRunContext.js';
@@ -5,6 +6,17 @@ import { getRelatedBlogPosts, getPostsForTopic } from '../lib/blogTopics.js';
 import { REGULAR_RUNS } from '../lib/regularRuns.js';
 import { VENUE_GUIDES, finishRange } from '../lib/venueGuides.js';
 import { useCmsReport } from '../scripts/cms-report.mjs';
+
+test('目次の前に冒頭の答えを一度だけ表示し、見出しやリンクを壊さない', () => {
+    const { html, toc } = buildBlogContent('<p>約2kmです。</p><h2>地図</h2><p>原宿門</p>');
+    const { lead, body } = splitArticleLead(html);
+    assert.equal(lead, '<p>約2kmです。</p>');
+    assert.equal(lead + body, html);
+    assert.ok(body.includes('id="' + toc[0].id + '"'));
+    for (const source of ['', '<p><a href="/">案内</a></p>', '<figure><img></figure>']) {
+        assert.deepEqual(splitArticleLead(source), { lead: '', body: source });
+    }
+});
 
 test('5会場の案内と、休憩を除いた終了時刻がある', () => {
     for (const run of REGULAR_RUNS) {

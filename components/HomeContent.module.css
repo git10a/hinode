@@ -37,11 +37,13 @@
 .heading, .heading h2, .heading a, .guide a { display: flex; align-items:center; }
 .heading { justify-content:space-between; margin-bottom:26px; }
 .heading h2, .guide h2 { border:0; margin:0; padding:0; font-size:clamp(26px,2.2vw,36px); font-weight:700; letter-spacing:.04em; gap:14px; }
-.heading a, .guide a { gap:12px; width:fit-content; min-height:40px; font-size:14px; font-weight:600; }
+.heading a, .guide > div > div:last-child a { gap:12px; width:fit-content; min-height:40px; font-size:14px; font-weight:600; }
 .heading a:hover, .guide a:hover { color:var(--hn-sun); }
 .guide { background: #f3f1e9; padding: 50px 0; }
 .guide > div { display:flex; align-items:center; justify-content:space-between; gap:24px; }
-.guide p { margin:12px 0 0; font-size:15px; }
+.guide p { margin:12px 0 0; font-size:15px; max-width:36em; line-height:1.9; }
+.guide p a { display:inline; text-decoration:underline; text-underline-offset:4px; }
+.guide > div > div:last-child { flex-shrink:0; }
 @media(max-width:1000px) and (min-width:701px) {
     .hero { min-height:440px; }
     .copy h1 { font-size:40px; }

@@ -23,8 +23,7 @@
 }
 
 .articleHeader {
-    margin-bottom: 3rem;
-    padding-bottom: 2rem;
+    margin-bottom: 1.5rem;
 }
 
 .dateMeta {
@@ -61,6 +60,7 @@
 }
 
 .title {
+    text-wrap: balance;
     font-size: 2rem;
     font-weight: 700;
     line-height: 1.5;
@@ -585,7 +585,7 @@
 
 .page { max-width: 1180px; padding: 170px 32px 80px; }
 .title { font-weight: 400; font-size: clamp(29px, 3vw, 43px); line-height: 1.65; }
-.articleHeader { margin-bottom: 40px; padding-bottom: 32px; }
+
 .dateLabel { color: var(--hn-muted); }
 .content { color: var(--hn-ink); line-height: 2.2; }
 .content h2 { border-left: 0; padding: 0; font-size: 26px; font-weight: 500; }

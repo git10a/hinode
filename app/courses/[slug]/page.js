@@ -1,3 +1,4 @@
+import { VENUE_GUIDES } from '@/lib/venueGuides';
 import RunningServices from '@/components/RunningServices';
 import { sharePage } from '@/lib/shareMetadata';
 import Image from 'next/image';
@@ -85,6 +86,12 @@ export default async function CourseDetailPage({ params }) {
                     {course.description.map((paragraph) => (
                         <p key={paragraph.slice(0, 16)} className={styles.text}>{paragraph}</p>
                     ))}
+                    {course.slug === 'yoyogi-park' && (
+                        <p className={styles.text}>
+                            距離は通常の園路を通る場合の目安です。大池噴水・水回廊の工事に伴う迂回路では走れません。
+                            <a href="https://www.tokyo-park.or.jp/park/yoyogi/news/2026/park_info_72.html">公園の案内図で対象区間を確認する</a>
+                        </p>
+                    )}
                 </div>
             </section>
 
@@ -94,6 +101,13 @@ export default async function CourseDetailPage({ params }) {
                     {course.morning.map((paragraph) => (
                         <p key={paragraph.slice(0, 16)} className={styles.text}>{paragraph}</p>
                     ))}
+                    {course.hinode && (
+                        <div className="hn-options">
+                            {VENUE_GUIDES[course.hinode.runId].links
+                                .filter(([href]) => href.startsWith('/blog/'))
+                                .map(([href, label]) => <Link key={href} href={href}>{label} →</Link>)}
+                        </div>
+                    )}
                 </div>
             </section>
 

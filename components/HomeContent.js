@@ -29,7 +29,7 @@ export default function HomeContent({ events, now }) {
                 <div className="hn-wrap">
                     <div>
                         <h2>初めての方へ</h2>
-                        <p>走れる服装で、スタートの5分前に集合場所へ。</p>
+                        <p><Link href="/locations/yoyogi">日曜の代々木公園</Link>は1周約2km。<br /><Link href="/locations/kokyo">水曜の皇居ラン</Link>は1周約5kmです。<br />走れる服装で、スタートの5分前に集合場所へ。</p>
                     </div>
                     <div>
                         <Link href="/cities/tokyo">東京の朝ラン4会場を比べる <Arrow size={19} /></Link>

@@ -16,7 +16,7 @@ import {
 import './globals.css';
 
 const siteTitle = 'HINODE｜東京・千葉の朝ランコミュニティ';
-const siteDescription = '代々木公園・駒沢公園・流山おおたかの森・皇居・目黒川で、毎週ゆっくり走っています。参加無料、予約不要。開催日程と集合場所はこちら。';
+const siteDescription = '東京・千葉で一緒に走る仲間を探している方へ。水曜は皇居、木曜は目黒川、日曜は代々木公園・駒沢公園・流山おおたかの森で朝ランを開催。ひとりでの初参加も歓迎です。参加無料、予約不要。';
 
 export const metadata = sharePage('/', {
     title: siteTitle,

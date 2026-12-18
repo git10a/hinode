@@ -12,8 +12,10 @@ export async function generateMetadata({ params }) {
     const run = getRegularRun((await params).slug);
     if (!run) return {};
     return sharePage(run.detailHref, {
-        title: run.place + 'の朝ラン｜' + run.day + 'の集合場所・コース・参加方法｜HINODE',
-        description: `${run.day}${run.timeRaw}、${run.meetingPlace}集合。${run.distance}を会話できるペースで走ります。参加無料・予約不要。駅からの行き方と荷物の預け先も紹介します。`,
+        title: run.id === 'kokyo'
+            ? '皇居ランの仲間を探す方へ｜水曜朝の集合場所と参加方法｜HINODE'
+            : run.place + 'の朝ラン｜' + run.day + 'の集合場所・コース・参加方法｜HINODE',
+        description: `${run.day}${run.timeRaw}スタート。5分前に${run.meetingPlace}集合。${run.distance}を会話できるペースで走ります。参加無料・予約不要。駅からの行き方と荷物の預け先も紹介します。`,
         alternates: { canonical: run.detailHref },
     }, {
         title: `${run.place}の朝ラン｜毎週${run.dayTimeLabel}｜HINODE`,
@@ -82,7 +84,14 @@ export default async function LocationPage({ params, searchParams }) {
                     {guide.links.map(([href, label]) => <Link key={href} href={href}>{label} <Arrow size={16} /></Link>)}
                 </div>
             </section>
-            <div className="hn-note">
+            <div className="hn-note hn-guide">
+                {venue.id === 'kokyo' && (
+                    <>
+                        <h2>ひとりで皇居ランに初参加するには？</h2>
+                        <p>水曜の朝、桔梗門前派出所のそばに集まっている人に「HINODEですか？」と声をかけてください。初めての方も、その日から一緒に走れます。走り終えたらその場で解散できるので、出勤前でも気軽にどうぞ。</p>
+                        <p>皇居は一度出発すると、約5km先まで集合場所に戻りません。まずは短めに走ってみたい方は、<Link href="/cities/tokyo">東京の朝ラン4会場</Link>のうち、1周約2kmの日曜の代々木公園がおすすめです。</p>
+                    </>
+                )}
                 <h2>参加について</h2>
                 <p>予約不要・参加無料。<br />
                     雨天時は、出発前に<a href={stravaUrl(run || venue)} target="_blank" rel="noopener noreferrer">Strava</a>か

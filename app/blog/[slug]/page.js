@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import NextRun from '@/components/NextRun';
 import RelatedPosts from '@/components/RelatedPosts';
 import TableOfContents from '@/components/TableOfContents';
-import { formatPostDate, getPostDisplayDate, sortBlogPosts, buildBlogContent } from '@/lib/blogPosts';
+import { formatPostDate, getPostDisplayDate, sortBlogPosts, buildBlogContent, splitArticleLead } from '@/lib/blogPosts';
 import { getRelatedBlogPosts } from '@/lib/blogTopics';
 import { getBlogPostById, getAllBlogPosts } from '@/lib/blogSource';
 import { DEFAULT_OG_IMAGE, ORGANIZATION_ID, absoluteUrl } from '@/lib/site';
@@ -58,7 +58,8 @@ export default async function BlogPost({ params }) {
     }
 
     const relatedPosts = getRelatedBlogPosts(sortBlogPosts(allPosts), post);
-    const { html: contentHtml, toc } = buildBlogContent(post.content);
+    const { html, toc } = buildBlogContent(post.content);
+    const { lead, body: contentHtml } = splitArticleLead(html);
     const createdDate = post.publishedAt || post.createdAt || '';
     const editedDate = getPostDisplayDate(post) || createdDate;
 
@@ -123,14 +124,15 @@ export default async function BlogPost({ params }) {
                         <h1 className={styles.title}>{post.title}</h1>
                     </div>
 
+                    {lead && <div className={styles.content} dangerouslySetInnerHTML={{ __html: lead }} />}
                     <TableOfContents items={toc} />
 
-                    {post.content ? (
+                    {contentHtml ? (
                         <div
                             className={styles.content}
                             dangerouslySetInnerHTML={{ __html: contentHtml }}
                         />
-                    ) : (
+                    ) : !lead && (
                         <div className={styles.content}>
                             <p>本文がありません。</p>
                         </div>

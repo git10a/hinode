@@ -9,9 +9,9 @@ import { SITE_URL } from '@/lib/site';
 export const revalidate = 3600;
 
 const STATIC_PATHS = [
-    { path: '/', lastModified: '2026-12-12' },
+    { path: '/', lastModified: '2026-12-18' },
     { path: '/about', lastModified: '2026-12-16' },
-    { path: '/blog', lastModified: '2026-12-16' },
+    { path: '/blog', lastModified: '2026-12-18' },
     { path: '/courses' },
     { path: '/faq' },
     { path: '/for-organizers', lastModified: '2026-12-12' },
@@ -37,9 +37,9 @@ export default async function sitemap() {
 
     return [
         ...STATIC_PATHS.map(({ path, lastModified }) => entry(path, lastModified)),
-        ...CITIES.map((city) => entry(`/cities/${city.slug}`, '2026-12-16')),
-        ...REGULAR_RUNS.map((run) => entry(`/locations/${run.id}`, '2026-12-16')),
-        ...COURSE_GUIDES.map((course) => entry(`/courses/${course.slug}`)),
+        ...CITIES.map((city) => entry(`/cities/${city.slug}`, city.slug === 'tokyo' ? '2026-12-18' : '2026-12-16')),
+        ...REGULAR_RUNS.map((run) => entry(`/locations/${run.id}`, run.id === 'kokyo' ? '2026-12-18' : '2026-12-16')),
+        ...COURSE_GUIDES.map((course) => entry(`/courses/${course.slug}`, course.hinode ? '2026-12-18' : undefined)),
         ...posts
             .filter((post) => post.id && post.publishedAt)
             .map((post) => entry(`/blog/${post.id}`, post.publicUpdatedAt || post.updatedAt || post.publishedAt)),
