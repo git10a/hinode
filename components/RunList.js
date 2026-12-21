@@ -72,7 +72,7 @@ export default function RunList({ events, initialTime, full = false, week = 0, v
                 </div>
             )}
             <div className={styles.list}>
-                {newYearBreak && <p>12/25（金）〜1/9（土）は年末年始のお休みです。1/10（日）から再開します。</p>}
+                {newYearBreak && <p>年末年始の12/25（金）〜1/9（土）は、12/27（日）のみ開催します。1/10（日）から通常の日程に戻ります。</p>}
                 {[...groups.values()].map((runs, index, entries) => {
                     const { start, label, weekday, time, date } = runs[0];
                     const newDay = index > 0 && entries[index - 1][0].date !== date;
