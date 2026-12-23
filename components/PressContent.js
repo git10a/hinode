@@ -13,7 +13,7 @@ import styles from '@/app/press/press.module.css';
 const MEETING_POINTS = {
     kokyo: '桔梗門前派出所',
     meguro: '中目黒駅 スターバックス蔦屋書店前',
-    yoyogi: '原宿時計塔',
+    yoyogi: '原宿門前の時計塔',
     komazawa: 'チリリン広場 自販機前',
     otakanomori: '流山おおたかの森駅 ミスタードーナツ前',
 };
@@ -104,7 +104,7 @@ export default function PressContent({ memberCount = null, runCount = null }) {
                         <tbody>
                             <tr><th>設立</th><td>2025年11月</td></tr>
                             <tr><th>参加費</th><td>無料</td></tr>
-                            <tr><th>参加方法</th><td>予約不要。集合時間の5分前に集合場所へ来るだけ</td></tr>
+                            <tr><th>参加方法</th><td>予約不要。開始5分前に集合場所へお越しください。</td></tr>
                         </tbody>
                     </table>
 
@@ -113,7 +113,7 @@ export default function PressContent({ memberCount = null, runCount = null }) {
                         <thead>
                             <tr>
                                 <th>曜日</th>
-                                <th>時間</th>
+                                <th>開始時刻</th>
                                 <th>場所</th>
                                 <th>集合地点</th>
                                 <th>距離</th>
@@ -132,7 +132,7 @@ export default function PressContent({ memberCount = null, runCount = null }) {
                         </tbody>
                     </table>
                     <p className={styles.body}>
-                        雨天のみ中止。開催可否は当日Instagram / Stravaで告知。
+                        雨天時は中止になることがあります。出発前にInstagramかStravaで開催をご確認ください。
                         集合は開始5分前です。時間通りに出発します。
                     </p>
 

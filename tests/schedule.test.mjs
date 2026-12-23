@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { normalizeBlogPost, normalizeBlogPostForSeason } from '../lib/blogContentUpdates.js';
+import COURSE_GUIDES from '../lib/courseGuides.js';
 import { DAY_LABELS_JP } from '../lib/jstDate.js';
 import {
     CONCURRENT_RUN_GROUPS,
@@ -26,6 +27,8 @@ const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf
 for (const file of ['press-kit.md', 'public/hinode-press-kit.md']) {
     test(`${file}: 開催表の時刻が定例ランと一致する`, () => {
         const text = read(file);
+        assert.match(text, /開始5分前に集合場所へ/);
+        assert.doesNotMatch(text, /集合時間の5分前|雨天のみ中止/);
         for (const run of REGULAR_RUNS) {
             const row = `| ${DAY_LABELS_JP[run.dayOfWeek]} | ${run.timeLabel}〜 | ${run.place} |`;
             assert.ok(text.includes(row), `「${row}」の行がありません`);
@@ -41,6 +44,17 @@ test('public/llms.txt: 定期開催の時刻が定例ランと一致する', () 
     }
     const guidance = `${FIRST_CHOICE_RUN.dayTimeLabel}の${FIRST_CHOICE_RUN.name}を第一候補`;
     assert.ok(text.includes(guidance), `「${guidance}」の案内がありません`);
+});
+
+test('定例コースの集合案内は各会場の開始5分前で統一する', () => {
+    for (const course of COURSE_GUIDES.filter(c => c.hinode)) {
+        const run = getRegularRun(course.hinode.runId);
+        assert.equal(course.hinode.schedule, `${run.day} ${run.timeRaw}`);
+        assert.equal(course.hinode.meeting, `開始5分前に${run.meetingShort}に集合`);
+        if (run.id === 'komazawa') {
+            assert.ok(course.faq.some(({ a }) => a.includes(`${run.timeLabel}スタートです。5分前に${run.meetingShort}に集合`)));
+        }
+    }
 });
 
 test('開始時刻が同じ回をまとめて説明する', () => {
@@ -118,9 +132,9 @@ test('開始日が先の定例ランは、開始日の回を次回として返�
 });
 
 test('ブログ記事の時刻は、サマータイム中だけ夏季の時刻へ読み替える', () => {
-    const post = { id: 'dxjmqoqs5rz', content: '集合は7時半、原宿時計塔前。' };
+    const post = { id: 'dxjmqoqs5rz', content: '7時半スタート。5分前に集合。' };
     assert.equal(normalizeBlogPostForSeason(post, 'standard'), post);
-    assert.equal(normalizeBlogPostForSeason(post, 'summer').content, '集合は7時15分、原宿時計塔前。');
+    assert.equal(normalizeBlogPostForSeason(post, 'summer').content, '7時15分スタート。5分前に集合。');
     assert.deepEqual(normalizeBlogPost(post), normalizeBlogPostForSeason(post, SCHEDULE_SEASON));
 });
 

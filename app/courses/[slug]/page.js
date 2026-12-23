@@ -116,7 +116,7 @@ export default async function CourseDetailPage({ params }) {
                     {course.hinode ? (
                         <div className={styles.hinodeBox}>
                             <h2 className={styles.hinodeBoxTitle}>このコースでHINODEが毎週走っています</h2>
-                            <p className={styles.hinodeBoxSchedule}>{course.hinode.schedule}</p>
+                            <p className={styles.hinodeBoxSchedule}>{course.hinode.schedule} スタート</p>
                             <p className={styles.hinodeBoxMeeting}>{course.hinode.meeting}</p>
                             <p className={styles.hinodeBoxNote}>
                                 {course.hinode.note}
